@@ -47,11 +47,12 @@ test('filtering, carousel wrap, saving, persistence, and empty saved state work'
 
 test('concierge prepares the selected intent and a real WhatsApp message after consent', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: "I'm selling", exact: true }).click();
-  await page.getByRole('button', { name: "Let's find your direction", exact: true }).click();
+  await page.getByLabel('Search location', { exact: true }).selectOption('Safari Valley');
+  await page.locator('#search-properties').click();
+  await page.locator('#search-enquire').click();
   const dialog = page.locator('#enquiry-dialog');
   await expect(dialog).toBeVisible();
-  await expect(page.locator('#enquiry-intent')).toHaveValue('sell');
+  await expect(page.locator('#enquiry-intent')).toHaveValue('buy');
   await page.getByRole('textbox', { name: 'Your name', exact: true }).fill('Hamid & Zoë');
   await page.getByLabel('Preferred area', { exact: true }).selectOption({ label: 'Safari Valley' });
   await page.getByLabel('Anything else on your mind?').fill('A quiet street & a garden.');
@@ -61,7 +62,7 @@ test('concierge prepares the selected intent and a real WhatsApp message after c
   await page.getByRole('button', { name: 'Prepare my enquiry' }).click();
   await expect(page.locator('#enquiry-result')).toBeVisible();
   await expect(page.locator('#enquiry-preview')).toContainText('Hamid & Zoë');
-  await expect(page.locator('#enquiry-preview')).toContainText('Expected price:');
+  await expect(page.locator('#enquiry-preview')).toContainText('Budget:');
   const href = await page.locator('#whatsapp-send').getAttribute('href');
   const url = new URL(href);
   expect(url.hostname).toBe('wa.me');
@@ -117,7 +118,7 @@ test('navigation works at narrow widths and closes after selection', async ({ pa
   await page.goto('/');
   await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
   await expect(page.locator('#mobile-nav')).toBeVisible();
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /The collection/ }).click();
+  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Properties/ }).click();
   await expect(page.locator('#mobile-nav')).toBeHidden();
   await expect(page).toHaveURL(/#collection$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -140,10 +141,13 @@ test('small phones and tablets keep content and enquiry fields inside the viewpo
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.setViewportSize({ width: 320, height: 750 });
-  await page.locator('#concierge-start').click();
+  await page.locator('#search-properties').click();
+  await page.locator('#search-enquire').click();
   await expect(page.locator('#enquiry-dialog')).toBeVisible();
   expect(await page.locator('#enquiry-dialog').evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth)).toBe(true);
   await page.getByLabel('Preferred area', { exact: true }).selectOption({ label: 'Overseas Block' });
   await expect(page.locator('#enquiry-area')).toHaveValue('Overseas Block');
   await page.keyboard.press('Escape');
 });
+
+

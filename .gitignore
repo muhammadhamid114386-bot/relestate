@@ -6,3 +6,7 @@ playwright-report/
 .env.*
 !.env.example
 dist/
+
+
+reference-inputs/
+.taste-skill/

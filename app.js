@@ -1,3 +1,4 @@
+import { initHero } from './hero.js';
 import { homes, plans, filterHomes, createEnquiryMessage, createWhatsAppUrl } from './data.js';
 
 const $ = selector => document.querySelector(selector);
@@ -12,7 +13,7 @@ const icon = name => {
   return svg;
 };
 
-let intent = 'buy';
+let detailContext = null;
 let activeFilter = 'all';
 let activeHomeId = homes[0].id;
 let activePlan = 'buy';
@@ -43,6 +44,7 @@ function currentHome() { return homes.find(home => home.id === activeHomeId) || 
 function renderCollection() {
   const visible = visibleHomes();
   $('#saved-count').textContent = String(saved.length);
+  $('[data-saved-count]').forEach(node => { node.textContent = String(saved.length); node.hidden = saved.length === 0; });
   $('#collection-display').hidden = visible.length === 0;
   $('#empty-state').hidden = visible.length > 0;
   $$('.filter').forEach(button => {
@@ -130,6 +132,7 @@ function closeMenu() {
   menuToggle.setAttribute('aria-label', 'Open navigation');
   menuToggle.replaceChildren(icon('menu'));
   $('#mobile-nav').hidden = true;
+  document.body.classList.remove('mobile-menu-open');
 }
 menuToggle.addEventListener('click', () => {
   const open = menuToggle.getAttribute('aria-expanded') !== 'true';
@@ -137,6 +140,8 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   menuToggle.replaceChildren(icon(open ? 'close' : 'menu'));
   $('#mobile-nav').hidden = !open;
+  document.body.classList.toggle('mobile-menu-open', open);
+  if (open) queueMicrotask(() => $('#mobile-nav a').focus());
 });
 $$('#mobile-nav a').forEach(anchor => anchor.addEventListener('click', closeMenu));
 document.addEventListener('click', event => {
@@ -148,7 +153,7 @@ document.addEventListener('keydown', event => {
     menuToggle.focus();
   }
 });
-const desktopMedia = matchMedia('(min-width:901px)');
+const desktopMedia = matchMedia('(min-width:1101px)');
 desktopMedia.addEventListener('change', event => { if (event.matches) closeMenu(); });
 
 function openDialog(dialog) {
@@ -167,31 +172,29 @@ $$('dialog').forEach(dialog => {
   });
 });
 
-function openEnquiry(nextIntent = 'buy', notes = '') {
+function openEnquiry(nextIntent = 'buy', notes = '', prefill = {}) {
   const trigger = document.activeElement;
   const openedFromMenu = Boolean(trigger?.closest('#mobile-nav'));
   closeMenu();
   $('#enquiry-intent').value = ['buy', 'sell', 'explore', 'overseas'].includes(nextIntent) ? nextIntent : 'buy';
   $('#enquiry-notes').value = notes;
+  for (const name of ['area','size','budget']) {
+    if (!prefill[name]) continue;
+    const select = $('#enquiry-form select[name=' + name + ']');
+    if (![...select.options].some(option => option.value === prefill[name])) select.add(new Option(prefill[name], prefill[name]));
+    select.value = prefill[name];
+  }
   $('#enquiry-result').hidden = true;
   $('#enquiry-form').hidden = false;
   $('#enquiry-title').innerHTML = nextIntent === 'sell' ? 'Your next chapter<br>starts <em>here.</em>' : 'A home starts<br>with <em>you.</em>';
   openDialog($('#enquiry-dialog'));
-  lastDialogTrigger = openedFromMenu ? menuToggle : trigger;
+  lastDialogTrigger = prefill.returnFocus || (openedFromMenu ? menuToggle : trigger);
 }
 $$('[data-enquire]').forEach(button => button.addEventListener('click', () => openEnquiry(button.dataset.enquire)));
-$$('[data-intent]').forEach(button => button.addEventListener('click', () => {
-  intent = button.dataset.intent;
-  $$('[data-intent]').forEach(item => {
-    const active = item === button;
-    item.classList.toggle('active', active);
-    item.setAttribute('aria-pressed', String(active));
-  });
-}));
-$('#concierge-start').addEventListener('click', () => openEnquiry(intent));
 $('#similar-enquiry').addEventListener('click', () => openEnquiry('buy', 'I like the architectural style of "' + currentHome().title + '" Please share current homes with a similar feel.'));
 
 $('#view-details').addEventListener('click', () => {
+  detailContext = null;
   const home = currentHome();
   $('#detail-title').textContent = home.title;
   $('#detail-description').textContent = home.description;
@@ -202,7 +205,7 @@ $('#view-details').addEventListener('click', () => {
 $('#detail-enquire').addEventListener('click', () => {
   const detailTrigger = lastDialogTrigger;
   $('#detail-dialog').close();
-  openEnquiry('buy', 'I like the architectural style of "' + currentHome().title + '" Please share current homes with a similar feel.');
+  openEnquiry('buy', detailContext || 'I like the architectural style of "' + currentHome().title + '" Please share current homes with a similar feel.');
   lastDialogTrigger = detailTrigger;
 });
 
@@ -283,8 +286,8 @@ const infoContent = {
   credits: {
     title: 'Spaces that inspired us.',
     paragraphs: [
-      'Architecture and interior photographs are stock imagery used for visual inspiration. They do not represent current Real Net listings, and no property specifications, prices, or availability are implied.',
-      'Hero: aksinfo7 universe on Pexels — “Modern Luxury Villa with Pool Exterior at Twilight”, photo 30781823. Other architecture and interior photographs are from Unsplash. These spaces are visual references to help you describe the kind of home you love.',
+      'The hero uses supplied architectural illustrations; other photographs are stock imagery used for visual inspiration. They do not represent current Real Net listings, and no property specifications, prices, or availability are implied.',
+      'The hero and featured residence use architectural illustrations supplied for this concept. Other architecture and interior photographs are from Unsplash. These are visual references, not active listings.',
       'Photographs are used under the respective Pexels and Unsplash free stock licences.'
     ]
   }
@@ -329,3 +332,6 @@ $$('img').forEach(image => image.addEventListener('error', () => {
   image.alt = image.alt || 'Architectural stock photography is temporarily unavailable.';
 }));
 renderCollection();
+
+
+initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved() { activeFilter = "saved"; renderCollection(); $("#collection").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); }, showFeatured() { detailContext = "I like the Amber House architectural concept. Please share current homes with a similar style, and confirm actual details and availability."; $("#detail-title").textContent = "The Amber House"; $("#detail-image").src = "./assets/images/featured-amber-house.jpg"; $("#detail-image").alt = "Illustrative Amber House architectural concept."; $("#detail-description").textContent = "A designer residence imagined around warm timber, natural stone and a connection to the garden. Overseas Block, 10 Marla, 5 beds and 6 baths are fictional demonstration details, not verified property specifications."; openDialog($("#detail-dialog")); } });

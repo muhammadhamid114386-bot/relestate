@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#103d30">
   <meta name="description" content="A more personal approach to finding your next home in Bahria Town, Rawalpindi. Speak with Abdul Basit at Real Net Properties & Builders.">
   <meta property="og:title" content="Real Net — Find a home that feels like you.">
   <meta property="og:description" content="Distinctive homes. Local knowledge. A considered next move. Real Net Properties & Builders, Bahria Town.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://images.pexels.com/photos/30781823/pexels-photo-30781823.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+  <meta property="og:image" content="https://realnetproperty-itshamid.vercel.app/assets/images/hero-residence.jpg">
   <title>Real Net — A home that feels like you.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,9 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500;550;600;650;700;750;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="preload" href="./assets/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -31,68 +34,63 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-4.8a9 9 0 1 1 16.6-4.7Z"/><path d="M8 10h8M8 14h5"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4Z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5h2"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M3 3l6 6m12-6-6 6M3 21l6-6m12 6-6-6"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v3m18-3v3M3 17V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9M3 11h18M3 18h18M7 6v5m10-5v5"/></symbol><symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Zm3 8-1 2m13-2 1 2M6 12V5a3 3 0 0 1 6 0m-2 0h4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
   </svg>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <img class="hero-image" id="hero-image" src="https://images.pexels.com/photos/30781823/pexels-photo-30781823.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;q=85" srcset="https://images.pexels.com/photos/30781823/pexels-photo-30781823.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960&amp;q=80 960w, https://images.pexels.com/photos/30781823/pexels-photo-30781823.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;q=85 1920w" sizes="100vw" alt="A contemporary villa with warm evening lighting and a swimming pool; stock architectural photography." width="1920" height="1280" fetchpriority="high">
-      <div class="hero-shade"></div>
-      <header class="header">
+    <section class="hero hero-signature" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" id="hero-image" src="./assets/images/hero-residence.jpg" srcset="./assets/images/hero-residence-mobile.jpg 960w, ./assets/images/hero-residence.jpg 1672w" sizes="100vw" alt="Illustrative contemporary residence at dusk, with natural stone, timber screens and landscaped gardens." width="1672" height="941" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <header class="header signature-navbar">
+        <a class="wordmark" href="#home" aria-label="Real Net Properties & Builders home"><span>REAL NET.</span><small>PROPERTIES &amp; BUILDERS</small></a>
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="#collection">The collection</a>
-          <a href="#approach">Our approach</a>
-          <a href="#services">For sellers</a>
+          <a class="nav-home active" href="#home">Home</a>
+          <details class="nav-dropdown"><summary>Properties <svg class="icon"><use href="#i-down"/></svg></summary><div class="nav-dropdown-panel"><button data-collection-filter="all">All inspiration</button><button data-collection-filter="modern">Modern retreats</button><button data-collection-filter="family">Family spaces</button></div></details>
+          <details class="nav-dropdown"><summary>Locations <svg class="icon"><use href="#i-down"/></svg></summary><div class="nav-dropdown-panel"><button data-hero-area="Bahria Town Phase 8">Bahria Town Phase 8</button><button data-hero-area="Overseas Block">Overseas Block</button><button data-hero-area="Safari Valley">Safari Valley</button></div></details>
+          <a href="#about">About</a><a href="#contact">Contact</a>
         </nav>
-        <a class="wordmark" href="#home" aria-label="Real Net Properties & Builders home">
-          <span>REAL NET<span class="brand-dot">.</span></span>
-          <small>PROPERTIES &amp; BUILDERS</small>
-        </a>
         <div class="header-actions">
-          <a href="#about" class="header-about">Meet Real Net</a>
-          <button class="button button-small button-white" data-enquire="buy">Let's talk <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="nav-saved" id="hero-saved" aria-label="View saved inspiration"><svg class="icon"><use href="#i-bookmark"/></svg><span data-saved-count hidden>0</span></button>
+          <span class="nav-action-divider" aria-hidden="true"></span>
+          <button class="hero-button hero-button-lime nav-viewing" data-viewing><svg class="icon"><use href="#i-calendar"/></svg> Book a viewing <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="menu-toggle icon-button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
         </div>
-        <button class="menu-toggle icon-button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-          <a href="#collection">The collection <span>01</span></a>
-          <a href="#approach">Our approach <span>02</span></a>
-          <a href="#services">For sellers <span>03</span></a>
-          <a href="#about">Meet Real Net <span>04</span></a>
-          <button class="button button-dark" data-enquire="buy">Let's find your home <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <a href="#home">Home</a><a href="#collection">Properties</a><a href="#about">Locations</a><a href="#about">About</a><a href="#contact">Contact</a>
+          <button class="hero-button hero-button-emerald" data-viewing>Book a viewing <svg class="icon"><use href="#i-arrow"/></svg></button>
         </nav>
       </header>
 
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="line-mark"></span> GOOD HOMES. CONSIDERED MOVES.</p>
-        <h1 id="hero-title">Find a home<br>that feels <em>like you.</em></h1>
-        <p class="hero-description">Distinctive spaces. A little more guidance.<br>A place for the life you want to live.</p>
-        <div class="hero-ctas">
-          <a class="button button-white" href="#collection">Explore the collection <svg class="icon"><use href="#i-arrow"/></svg></a>
-          <a class="hero-text-link" href="#approach">A more personal approach <span>↗</span></a>
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="hero-location-label"><svg class="icon"><use href="#i-pin"/></svg> BAHRIA TOWN · RAWALPINDI <span aria-hidden="true"></span></p>
+          <h1 id="hero-title"><span class="hero-line">Find a home</span><span class="hero-line">worth coming</span><em class="hero-line">home to.</em></h1>
+          <p class="hero-description">Discover distinctive designer residences and a more personal approach to finding your next address.</p>
+          <div class="hero-ctas"><a class="hero-button hero-button-lime" href="#collection">Explore properties <svg class="icon"><use href="#i-arrow"/></svg></a><button class="hero-button hero-button-clear" data-viewing>Book a private viewing</button></div>
         </div>
-      </div>
-
-      <aside class="concierge" aria-label="Property match concierge">
-        <div class="concierge-top"><span class="mini-monogram">rn.</span><span>Your property, personally.</span><svg class="icon"><use href="#i-chat"/></svg></div>
-        <div class="concierge-body">
-          <span class="eyebrow">A GOOD PLACE TO START</span>
-          <h2>What does your<br>next chapter look like?</h2>
-          <p>A family home, a fresh start, or a space<br>with a little more possibility.</p>
-          <div class="choice-group" aria-label="Your property goal">
-            <button class="choice active" data-intent="buy" aria-pressed="true">I'm buying</button>
-            <button class="choice" data-intent="sell" aria-pressed="false">I'm selling</button>
-            <button class="choice" data-intent="explore" aria-pressed="false">Just exploring</button>
+        <aside class="residence-card optical-surface" id="featured-residence" aria-labelledby="residence-title" data-glass-radius="32">
+          <div class="optical-backdrop" aria-hidden="true"><img class="optical-image" alt="" width="1672" height="941"><div class="optical-scrim"></div></div>
+          <div class="optical-tint" aria-hidden="true"></div><div class="optical-rim" aria-hidden="true"></div>
+          <div class="residence-content">
+            <div class="residence-top"><span>FEATURED RESIDENCE</span><span class="demo-label">Demo concept</span></div>
+            <div class="residence-photo"><img src="./assets/images/featured-amber-house.jpg" alt="The Amber House, an illustrative architectural concept rather than an active property listing." width="900" height="507" fetchpriority="high"></div>
+            <h2 id="residence-title">The Amber House</h2>
+            <p class="residence-location"><svg class="icon"><use href="#i-pin"/></svg> Overseas Block, Bahria Town</p>
+            <dl class="residence-specs" aria-label="Illustrative property specifications"><div><svg class="icon"><use href="#i-size"/></svg><dt>Area</dt><dd>10 Marla</dd></div><div><svg class="icon"><use href="#i-bed"/></svg><dt>Bedrooms</dt><dd>5 Beds</dd></div><div><svg class="icon"><use href="#i-bath"/></svg><dt>Bathrooms</dt><dd>6 Baths</dd></div></dl>
+            <button class="hero-button hero-button-lime" id="hero-property-details">View details <svg class="icon"><use href="#i-arrow"/></svg></button>
           </div>
-          <button class="concierge-cta" id="concierge-start">Let's find your direction <span class="circle-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></button>
-        </div>
-        <p class="concierge-note">A real conversation with Abdul Basit.</p>
-      </aside>
-
-      <div class="hero-bottom">
-        <a href="#about" class="hero-location"><svg class="icon"><use href="#i-pin"/></svg><span>BAHRIA TOWN, RAWALPINDI<br><small>Local knowledge. Personal connections.</small></span></a>
-        <span class="hero-photo-note">Stock photography · Architectural inspiration</span>
-        <a class="scroll-cue" href="#approach" aria-label="Discover our approach"><span>SCROLL TO EXPLORE</span><span>↓</span></a>
+        </aside>
       </div>
+
+      <form class="property-search" id="property-search" aria-label="Property discovery preferences">
+        <label class="search-field"><svg class="icon"><use href="#i-pin"/></svg><span><span class="search-label">Location</span><select name="location" id="hero-location" aria-label="Search location"><option value="Bahria Town Phase 8">Bahria Town</option><option value="Open to suggestions">All locations</option><option value="Overseas Block">Overseas Block</option><option value="Safari Valley">Safari Valley</option></select></span></label>
+        <label class="search-field"><svg class="icon"><use href="#i-size"/></svg><span><span class="search-label">Property size</span><select name="size" id="hero-size" aria-label="Search property size"><option value="Flexible">Any size</option><option>5 Marla</option><option>6 Marla</option><option>7 Marla</option><option>10 Marla</option><option>1 Kanal</option></select></span></label>
+        <label class="search-field"><svg class="icon"><use href="#i-wallet"/></svg><span><span class="search-label">Budget</span><select name="budget" id="hero-budget" aria-label="Search budget"><option value="Let's discuss">Any budget</option><option>Under PKR 2 crore</option><option>PKR 2–3 crore</option><option>PKR 3–5 crore</option><option>PKR 5–8 crore</option><option>PKR 8 crore and above</option></select></span></label>
+        <button class="hero-button hero-button-emerald" type="submit" id="search-properties"><svg class="icon"><use href="#i-search"/></svg> Search properties</button>
+      </form>
+      <p class="hero-image-credit">Illustrative architecture · Independent website concept</p>
     </section>
+
 
     <div class="intro-strip container" aria-label="Our focus">
       <p><span class="small-cross">+</span> A considered collection</p>
@@ -221,7 +219,7 @@
       <div class="closing-shade"></div><div class="closing-copy reveal"><p class="eyebrow">A GOOD PLACE TO BEGIN</p><h2 id="closing-title">Your next chapter.<br><em>Let's find its home.</em></h2><p>Tell us what you're looking for. We'll start there.</p><button class="button button-white" data-enquire="buy">Let's find your home <svg class="icon"><use href="#i-arrow"/></svg></button><a href="tel:+923314115172" class="closing-call">Or call +92 331 4115172</a></div>
     </section>
 
-    <footer class="footer container">
+    <footer class="footer container" id="contact">
       <div class="footer-main">
         <div class="footer-brand"><a class="wordmark" href="#home"><span>REAL NET<span class="brand-dot">.</span></span><small>PROPERTIES &amp; BUILDERS</small></a><p>Distinctive homes.<br>A more personal perspective.</p></div>
         <div class="footer-links"><span class="eyebrow">EXPLORE</span><a href="#collection">The collection</a><a href="#approach">Our approach</a><a href="#about">Meet Real Net</a><a href="#questions">Your questions</a></div>
@@ -231,6 +229,15 @@
       <div class="footer-bottom"><p>© <span id="year">2026</span> Real Net Properties &amp; Builders.</p><p>Website concept by <a href="https://itshamid.com" target="_blank" rel="noopener noreferrer">Muhammad Hamid ↗</a></p><div><button id="privacy-open">Privacy</button><button id="credits-open">Photo credits</button></div></div>
     </footer>
   </main>
+
+
+  <div class="brand-intro" id="brand-intro" hidden aria-hidden="true"><div class="intro-wordmark"><span class="intro-line"></span><strong>REAL NET.</strong><span>PROPERTIES &amp; BUILDERS</span></div><button id="skip-intro">Skip intro <span aria-hidden="true">↗</span></button></div>
+  <dialog class="hero-dialog" id="search-dialog" aria-labelledby="search-title"><button class="dialog-close icon-button" data-close-dialog aria-label="Close property search"><svg class="icon"><use href="#i-close"/></svg></button><p class="dialog-kicker">YOUR PROPERTY BRIEF</p><h2 id="search-title">A shortlist starts with you.</h2><p>These are your preferences. Abdul Basit can discuss matching homes and current availability.</p><dl class="search-summary" id="search-summary"></dl><p class="hero-dialog-note">The collection shows architectural inspiration. Live property availability is confirmed directly with Real Net.</p><button class="hero-button hero-button-emerald" id="search-enquire">Prepare my property enquiry <svg class="icon"><use href="#i-arrow"/></svg></button></dialog>
+  <dialog class="hero-dialog viewing-dialog" id="viewing-dialog" aria-labelledby="viewing-title"><button class="dialog-close icon-button" data-close-dialog aria-label="Close viewing request"><svg class="icon"><use href="#i-close"/></svg></button><p class="dialog-kicker">THE NEXT STEP</p><h2 id="viewing-title">Picture yourself there.</h2><p>Share your preferred viewing arrangements. We'll prepare a request for you to review.</p>
+    <form id="viewing-form"><div class="form-grid"><label class="field">Preferred location<select name="location" aria-label="Viewing location"><option>Bahria Town Phase 8</option><option>Overseas Block</option><option>Safari Valley</option><option>Open to suggestions</option></select></label><label class="field">Viewing type<select name="mode" aria-label="Viewing type"><option>In-person viewing</option><option>Ask about a virtual viewing</option></select></label><label class="field">Preferred date (optional)<input type="date" name="date" id="viewing-date"></label><label class="field">Preferred time<select name="time" aria-label="Viewing time"><option>Flexible</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div><label class="field viewing-notes">Anything to add?<textarea name="message" rows="2" maxlength="600" placeholder="A property style, your time zone, or a question…"></textarea></label><button class="hero-button hero-button-emerald" type="submit">Preview viewing enquiry <svg class="icon"><use href="#i-arrow"/></svg></button><p class="hero-dialog-note">A viewing request is confirmed only after the specialist agrees the details with you.</p></form>
+    <div id="viewing-preview" hidden><pre id="viewing-message"></pre><button class="hero-button hero-button-emerald" id="viewing-enquire">Prepare WhatsApp enquiry <svg class="icon"><use href="#i-arrow"/></svg></button><button class="text-link" id="viewing-edit">Edit viewing preferences</button></div>
+  </dialog>
+
 
   <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-title">
     <button class="dialog-close icon-button" data-close-dialog aria-label="Close enquiry"><svg class="icon"><use href="#i-close"/></svg></button>
@@ -268,3 +275,4 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+

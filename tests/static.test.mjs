@@ -59,7 +59,8 @@ test('document links resolve, IDs are unique, and images have accessibility meta
 });
 
 test('CSS honours reduced motion and avoids blur filters', async () => {
-  const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
+  const css = (await Promise.all(['styles.css','hero.css'].map(file => readFile(new URL('../' + file, import.meta.url), 'utf8')))).join('\n');
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.doesNotMatch(css, /backdrop-filter|filter:\s*blur/);
 });
+

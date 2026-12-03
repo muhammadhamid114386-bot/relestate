@@ -1,14 +1,12 @@
 # Stock photograph manifest
 
-All photos are illustrative architecture and interiors, not active Real Net property listings. The page, detail viewer, FAQ, footer photo credits, and README communicate that distinction. No generated images or unrelated stock portraits impersonate a member of the business.
+The supplied hero illustrations and stock photographs are illustrative architecture and interiors, not active Real Net property listings. The page, detail viewer, FAQ, footer photo credits, and README communicate that distinction. No generated images or unrelated stock portraits impersonate a member of the business.
 
-## Hero
+## Hero and featured concept
 
-- Photographer: **aksinfo7 universe**
-- Source: https://www.pexels.com/photo/modern-luxury-villa-with-pool-exterior-at-twilight-30781823/
-- Asset: https://images.pexels.com/photos/30781823/pexels-photo-30781823.jpeg
-- Licence: https://www.pexels.com/license/
-- Placement: hero. Responsive 960px and 1920px variants.
+The hero uses the supplied Modern Villa at Golden Hour-2.png. The featured concept uses the supplied Modern Villas at Golden Hour-1.png. Optimised responsive JPEG copies are stored in assets/images. These are user-provided architectural illustrations, not active business listings. No new images were generated.
+
+Plus Jakarta Sans and Instrument Serif Italic are self-hosted from the official google/fonts repository. Their SIL Open Font Licences are included alongside the font files.
 
 ## Unsplash architecture and interiors
 
@@ -38,3 +36,4 @@ This is a speculative website concept. Before a business-approved public launch,
 The site deliberately contains no invented prices, bed counts, sold totals, awards, customer portraits, testimonials, Google ratings, availability guarantees, legal approvals, or founder title.
 
 The enquiry prepares a message locally. A visitor reviews the message and chooses to send it through WhatsApp. There is no backend, booking confirmation, email delivery, live inventory feed, or autonomous messaging.
+

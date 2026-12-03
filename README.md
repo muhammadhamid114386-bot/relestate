@@ -1,6 +1,6 @@
 # Real Net Properties & Builders
 
-A complete responsive real-estate website concept for Real Net Properties & Builders, Bahria Town, Rawalpindi. Built around the supplied architectural website reference: a photographic hero, quiet typography, a warm white canvas, and restrained transparent controls without CSS blur.
+A complete responsive real-estate website concept for Real Net Properties & Builders, Bahria Town, Rawalpindi. The full-screen signature hero follows the supplied architectural references, with bold Plus Jakarta Sans, Instrument Serif Italic, supplied villa imagery, and actual optical displacement without blur.
 
 ## Start
 
@@ -19,7 +19,7 @@ npm run build
 npm run preview
 ~~~
 
-The build copies only the five public website assets into dist and writes a small revision manifest. The preview command serves that production output locally. No Node server, test files, or package metadata is deployed.
+The build copies only the public website assets, images, fonts and licences into dist and writes a small revision manifest. The preview command serves that production output locally. No Node server, test files, or package metadata is deployed.
 
 Vercel reads vercel.json: framework Other (null), build command npm run build, output directory dist. It serves the result as static files, without a serverless function. The root server.mjs exists only for local development and CI previews; it is not a Vercel handler.
 
@@ -65,3 +65,8 @@ The browser tests exercise real filtering, saved states, keyboard interaction, m
 Enquiry details are prepared in the visitor's browser. No form backend receives personal details. The visitor explicitly reviews and sends the enquiry via WhatsApp. Only inspiration IDs are stored for favourites.
 
 Before a business-approved launch, reconfirm business details and replace illustrative material with authorised current inventory if live listings are needed. There is no inventory dashboard, confirmed booking service, autonomous messaging, or payment integration.
+
+
+## Signature hero handoff
+
+See [docs/HERO_IMPLEMENTATION.md](docs/HERO_IMPLEMENTATION.md) for the design, optical rendering, interaction, source-asset and validation details.

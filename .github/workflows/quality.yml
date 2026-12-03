@@ -22,6 +22,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Desktop and mobile browser checks
         run: npm run test:e2e
+      - name: Capture hero views and measure actual optical displacement
+        run: node scripts/capture-hero.mjs
       - name: Verify the live Vercel static deployment
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
@@ -36,3 +38,4 @@ jobs:
             test-results/
             playwright-report/
           retention-days: 7
+

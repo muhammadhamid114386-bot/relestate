@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 export const outputDirectory = resolve(projectRoot, 'dist');
-export const publicAssets = ['index.html', 'styles.css', 'app.js', 'data.js', 'favicon.svg'];
+export const publicAssets = ["index.html","styles.css","app.js","data.js","favicon.svg","hero.css","hero.js","optical-glass.js","assets/images/hero-residence.jpg","assets/images/hero-residence-mobile.jpg","assets/images/featured-amber-house.jpg","assets/fonts/PlusJakartaSans.ttf","assets/fonts/InstrumentSerif-Italic.ttf","assets/fonts/PlusJakartaSans-OFL.txt","assets/fonts/InstrumentSerif-OFL.txt"];
 
 export async function buildSite() {
   // Resolve and verify the exact project output before removing a previous build.
@@ -14,7 +14,7 @@ export async function buildSite() {
   }
   await rm(outputDirectory, { recursive: true, force: true });
   await mkdir(outputDirectory, { recursive: true });
-  await Promise.all(publicAssets.map(asset => copyFile(resolve(projectRoot, asset), resolve(outputDirectory, asset))));
+  await Promise.all(publicAssets.map(async asset => { const destination = resolve(outputDirectory, asset); await mkdir(dirname(destination), { recursive: true }); await copyFile(resolve(projectRoot, asset), destination); }));
   const revision = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || 'local';
   const hash = createHash('sha256');
   for (const asset of publicAssets) {
@@ -30,3 +30,4 @@ export async function buildSite() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await buildSite();
 }
+

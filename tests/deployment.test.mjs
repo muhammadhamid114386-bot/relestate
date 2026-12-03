@@ -8,8 +8,10 @@ test('production build contains complete static assets and removes stale server 
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(resolve(outputDirectory, 'old-server.mjs'), 'This must never be deployed.');
   const manifest = await buildSite();
-  const expectedAssets = ['app.js', 'data.js', 'favicon.svg', 'index.html', 'styles.css'];
-  assert.deepEqual((await readdir(outputDirectory)).sort(), [...expectedAssets, 'deployment.json'].sort());
+  const expectedAssets = ["app.js","assets/fonts/InstrumentSerif-Italic.ttf","assets/fonts/InstrumentSerif-OFL.txt","assets/fonts/PlusJakartaSans-OFL.txt","assets/fonts/PlusJakartaSans.ttf","assets/images/featured-amber-house.jpg","assets/images/hero-residence-mobile.jpg","assets/images/hero-residence.jpg","data.js","favicon.svg","hero.css","hero.js","index.html","optical-glass.js","styles.css"];
+  const listed = await readdir(outputDirectory, { recursive: true, withFileTypes: true });
+  const fileNames = listed.filter(entry => entry.isFile()).map(entry => resolve(entry.parentPath || entry.path, entry.name).slice(outputDirectory.length + 1).replaceAll('\\\\', '/').replaceAll('\\', '/'));
+  assert.deepEqual(fileNames.sort(), [...expectedAssets, 'deployment.json'].sort());
   for (const asset of expectedAssets) {
     assert.deepEqual(await readFile(resolve(outputDirectory, asset)), await readFile(new URL('../' + asset, import.meta.url)), asset + ' must match the tested source');
   }
@@ -32,3 +34,4 @@ test('Vercel serves the static build without a function route or server start co
   assert.equal(config.routes, undefined);
   assert.equal(config.builds, undefined);
 });
+

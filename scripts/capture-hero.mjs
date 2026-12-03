@@ -1,0 +1,41 @@
+import { chromium } from '@playwright/test';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const server = spawn(process.execPath,['server.mjs','--dist'],{env:{...process.env,PORT:'4188'},stdio:'ignore'});
+let browser;
+try {
+  for(let i=0;i<40;i++){try{if((await fetch('http://127.0.0.1:4188')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+  browser=await chromium.launch();
+  await mkdir('test-results/hero-review',{recursive:true});
+  const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  await desktop.goto('http://127.0.0.1:4188/');
+  await desktop.evaluate(()=>document.fonts.ready);
+  await desktop.locator('#featured-residence[data-glass-mode=displacement]').waitFor();
+  const clip=await desktop.locator('#featured-residence').boundingBox();
+  const normal=await desktop.screenshot({type:'png'});
+  await desktop.locator('feDisplacementMap').evaluate(node=>node.setAttribute('scale','0'));
+  await desktop.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const plain=await desktop.screenshot({type:'png'});
+  const comparison=await desktop.evaluate(async({a,b,clip})=>{
+    const images=await Promise.all([a,b].map(async src=>{const image=new Image();image.src='data:image/png;base64,'+src;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const context=canvas.getContext('2d');context.drawImage(image,0,0);return context.getImageData(0,0,canvas.width,canvas.height);}));
+    let edgeChanged=0,centerChanged=0,edgeSamples=0,centerSamples=0;
+    for(let y=Math.ceil(clip.y);y<clip.y+clip.height-1;y++){for(let x=Math.ceil(clip.x);x<clip.x+clip.width-1;x++){const distance=Math.min(x-clip.x,y-clip.y,clip.x+clip.width-x,clip.y+clip.height-y);const i=(y*images[0].width+x)*4;let delta=0;for(let c=0;c<3;c++)delta+=Math.abs(images[0].data[i+c]-images[1].data[i+c]);if(distance<26){edgeSamples++;if(delta>18)edgeChanged++;}else if(distance>60){centerSamples++;if(delta>18)centerChanged++;}}}
+    return {edgeChanged,centerChanged,edgeSamples,centerSamples};
+  },{a:normal.toString('base64'),b:plain.toString('base64'),clip});
+  console.log('OPTICAL_GLASS_PIXELS '+JSON.stringify(comparison));
+  assert.ok(comparison.edgeChanged>50,'The lens must change actual image pixels along its perimeter.');
+  assert.ok(comparison.centerChanged/Math.max(1,comparison.centerSamples)<0.04,'The center and foreground must remain clear.');
+  await desktop.locator('feDisplacementMap').evaluate(node=>node.setAttribute('scale','28'));
+  await desktop.screenshot({path:'test-results/hero-review/desktop.jpg',type:'jpeg',quality:78});
+  for(const [name,width,height] of [['mobile',390,844],['tablet',768,1024]]){
+    const page=await browser.newPage({viewport:{width,height},isMobile:width<640,deviceScaleFactor:1,reducedMotion:'reduce'});
+    await page.goto('http://127.0.0.1:4188/');
+    await page.evaluate(()=>document.fonts.ready);
+    const image=await page.locator('.hero-signature').screenshot({path:'test-results/hero-review/'+name+'.jpg',type:'jpeg',quality:62});
+    const encoded=image.toString('base64');const size=6000;const total=Math.ceil(encoded.length/size);
+    for(let index=0;index<total;index++)console.log('HERO_REVIEW_IMAGE '+JSON.stringify({name,index,total,data:encoded.slice(index*size,(index+1)*size)}));
+    await page.close();
+  }
+} finally { await browser?.close();server.kill(); }
+
