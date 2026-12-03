@@ -10,7 +10,20 @@ Requires Node.js 20 or newer.
 npm start
 ~~~
 
-Open http://localhost:4173. There is no frontend build step, runtime package, API key, or environment configuration. Any static host can serve index.html, styles.css, app.js, data.js, and favicon.svg together.
+Open http://localhost:4173. Local development uses the source assets directly and requires no frontend dependencies, API keys, or environment configuration.
+
+## Production deployment
+
+~~~sh
+npm run build
+npm run preview
+~~~
+
+The build copies only the five public website assets into dist and writes a small revision manifest. The preview command serves that production output locally. No Node server, test files, or package metadata is deployed.
+
+Vercel reads vercel.json: framework Other (null), build command npm run build, output directory dist. It serves the result as static files, without a serverless function. The root server.mjs exists only for local development and CI previews; it is not a Vercel handler.
+
+GitHub Actions tests the production build on desktop and mobile, then verifies the live production alias serves the current commit and all public assets over HTTP 200.
 
 ## Included
 

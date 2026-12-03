@@ -7,9 +7,11 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node --test tests/static.test.mjs",
+    "test": "node --test tests/static.test.mjs tests/deployment.test.mjs",
     "test:e2e": "playwright test",
-    "check": "npm test && npm run test:e2e"
+    "check": "npm test && npm run test:e2e",
+    "build": "node scripts/build.mjs",
+    "preview": "node server.mjs --dist"
   },
   "engines": {
     "node": ">=20"
