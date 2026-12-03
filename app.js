@@ -44,7 +44,7 @@ function currentHome() { return homes.find(home => home.id === activeHomeId) || 
 function renderCollection() {
   const visible = visibleHomes();
   $('#saved-count').textContent = String(saved.length);
-  $('[data-saved-count]').forEach(node => { node.textContent = String(saved.length); node.hidden = saved.length === 0; });
+  $$('[data-saved-count]').forEach(node => { node.textContent = String(saved.length); node.hidden = saved.length === 0; });
   $('#collection-display').hidden = visible.length === 0;
   $('#empty-state').hidden = visible.length > 0;
   $$('.filter').forEach(button => {
