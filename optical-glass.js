@@ -108,9 +108,17 @@ export class OpticalGlass {
     const originX = imageBox.left + (imageBox.width - width) * px;
     const originY = imageBox.top + (imageBox.height - height) * py;
     const src = this.source.currentSrc || this.source.src;
-    if (this.image.src !== src) this.image.src = src;
-    Object.assign(this.image.style, { width: width + 'px', height: height + 'px', left: (originX - card.left + PAD) + 'px', top: (originY - card.top + PAD) + 'px' });
-    Object.assign(this.scrim.style, { width: heroBox.width + 'px', height: heroBox.height + 'px', left: (heroBox.left - card.left + PAD) + 'px', top: (heroBox.top - card.top + PAD) + 'px' });
+    if (this.image.src !== src) {
+      this.image.style.visibility = 'hidden';
+      this.image.src = src;
+      this.image.decode().then(() => {
+        if (this.image.src !== src) return;
+        this.update();
+        this.image.style.visibility = 'visible';
+      }).catch(() => { if (this.image.src === src) this.fallback(); });
+    }
+    Object.assign(this.image.style, { width: this.source.naturalWidth + 'px', height: this.source.naturalHeight + 'px', transform: 'translate3d(' + (originX - card.left + PAD) + 'px,' + (originY - card.top + PAD) + 'px,0) scale(' + scale + ')' });
+    Object.assign(this.scrim.style, { width: heroBox.width + 'px', height: heroBox.height + 'px', transform: 'translate3d(' + (heroBox.left - card.left + PAD) + 'px,' + (heroBox.top - card.top + PAD) + 'px,0)' });
     const w = Math.round(card.width), h = Math.round(card.height);
     const radius = Math.min(parseFloat(getComputedStyle(this.surface).borderTopLeftRadius), w / 2, h / 2);
     const signature = [w, h, radius].join(':');

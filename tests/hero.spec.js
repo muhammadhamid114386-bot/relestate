@@ -74,11 +74,11 @@ test('featured concept details, saved shortcut and sticky navigation work', asyn
   await page.goto('/');
   await page.locator('#hero-property-details').click();
   await expect(page.locator('#detail-title')).toHaveText('The Amber House');
-  await expect(page.locator('#detail-description')).toContainText('fictional demonstration');
+  await expect(page.locator('.detail-disclaimer')).toContainText('fictional demonstration');
   await page.keyboard.press('Escape');
   await page.locator('#hero-saved').click();
+  await expect(page).toHaveURL(/properties\.html\?saved=1/);
   await expect(page.locator('#empty-state')).toBeVisible();
-  await expect(page.locator('.signature-navbar')).toHaveClass(/is-scrolled/);
 });
 
 test('intro leaves no blocking overlay and respects reduced motion',async({page})=>{

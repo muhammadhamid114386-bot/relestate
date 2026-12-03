@@ -2,12 +2,14 @@ import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderPages } from './render-pages.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 export const outputDirectory = resolve(projectRoot, 'dist');
-export const publicAssets = ["index.html","styles.css","app.js","data.js","favicon.svg","hero.css","hero.js","optical-glass.js","assets/images/hero-residence.jpg","assets/images/hero-residence-mobile.jpg","assets/images/featured-amber-house.jpg","assets/fonts/PlusJakartaSans.ttf","assets/fonts/InstrumentSerif-Italic.ttf","assets/fonts/PlusJakartaSans-OFL.txt","assets/fonts/InstrumentSerif-OFL.txt"];
+export const publicAssets = ["index.html","styles.css","app.js","data.js","favicon.svg","properties.html","homepage.css","media.js","properties.js","property-card.js","property-ui.js","ui.js","concierge.js","gallery.js","viewing.js","seller.js","hero.css","hero.js","optical-glass.js","assets/images/hero-residence.jpg","assets/images/hero-residence-mobile.jpg","assets/images/featured-amber-house.jpg","assets/fonts/PlusJakartaSans.ttf","assets/fonts/InstrumentSerif-Italic.ttf","assets/fonts/PlusJakartaSans-OFL.txt","assets/fonts/InstrumentSerif-OFL.txt"];
 
 export async function buildSite() {
+  await renderPages();
   // Resolve and verify the exact project output before removing a previous build.
   if (dirname(outputDirectory) !== resolve(projectRoot) || basename(outputDirectory) !== 'dist') {
     throw new Error('Build output must be the dist directory inside this project.');
