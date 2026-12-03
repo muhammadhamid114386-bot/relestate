@@ -22,6 +22,7 @@ test('one disclosed dataset supports numeric filtering, features and saved IDs',
 test('collection URLs round-trip selected preferences and concierge copy uses real choices',()=>{
   const values={location:'Overseas Block',type:'designer',budget:'3-5',size:'10 Marla',bedrooms:'5+',features:['Garden','Parking'],saved:true,sort:'price-high'};
   assert.deepEqual(readCriteria(new URL(collectionUrl(values),'https://example.com').search),values);
+  assert.equal(collectionUrl({location:'Open to suggestions',size:'Flexible',budget:"Let's discuss"}),'./properties.html');
   const message=matchMessage(values);assert.match(message,/Designer house/);assert.match(message,/Garden, Parking/);assert.match(message,/fictional|illustrative/);assert.doesNotMatch(message,/AI|confirmed booking|received your enquiry/);
 });
 

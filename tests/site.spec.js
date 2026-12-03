@@ -65,6 +65,15 @@ test('concierge explains no exact matches and still allows an honest enquiry pre
   await page.locator('#wizard-next').click();await expect(page.locator('#wizard-message')).toContainText('Budget: Under PKR 2 crore');
 });
 
+test('concierge preserves a revised flexible choice when moving back and forward',async({page})=>{
+  await page.goto('/');const form=page.locator('#concierge-form');
+  await form.getByLabel('Designer house',{exact:true}).check();await page.locator('#wizard-next').click();
+  await form.getByLabel('Overseas Block',{exact:true}).check();await page.locator('#wizard-next').click();
+  await page.locator('#wizard-back').click();await form.getByLabel('Flexible location',{exact:true}).check();
+  await page.locator('#wizard-back').click();await page.locator('#wizard-next').click();
+  await expect(form.getByLabel('Flexible location',{exact:true})).toBeChecked();
+});
+
 test('one property preview powers the hero and collection and restores gallery focus',async({page})=>{
   await page.goto('/');await page.locator('#hero-property-details').click();
   await expect(page.locator('#detail-title')).toHaveText('The Amber House');await expect(page.locator('#detail-price')).toContainText('PKR 4.85 Crore');

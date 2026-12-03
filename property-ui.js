@@ -23,7 +23,7 @@ export function initProperties({openEnquiry,openViewing,openGallery}) {
       const active=saved.includes(property.id);button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',(active?'Unsave ':'Save ')+property.title);
       const label=button.querySelector('span');if(label)label.textContent=active?'Saved to shortlist':'Save to shortlist';
     });
-    if(selected){$('#detail-save').setAttribute('aria-pressed',String(saved.includes(selected.id)));$('#detail-save').setAttribute('aria-label',(saved.includes(selected.id)?'Unsave ':'Save ')+selected.title);}
+    if(selected){const active=saved.includes(selected.id);$('#detail-save').setAttribute('aria-pressed',String(active));$('#detail-save').setAttribute('aria-label',(active?'Unsave ':'Save ')+selected.title);$('#detail-save span').textContent=active?'Saved to shortlist':'Save property';}
   };
   function syncForm() {
     if(!form)return;
@@ -48,7 +48,7 @@ export function initProperties({openEnquiry,openViewing,openGallery}) {
   function toggleSaved(id) {
     const active=saved.includes(id);saved=active?saved.filter(item=>item!==id):[...saved,id];
     try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch{}
-    updateSaved();if(listing&&criteria.saved)renderCollection();
+    updateSaved();if(listing&&criteria.saved){renderCollection();(document.querySelector('[data-save="'+id+'"]')||$('#reset-filters')).focus({preventScroll:true});}
     notify(active?'Removed from your shortlist.':'Saved to your shortlist on this browser.');
   }
   function showProperty(id,trigger=document.activeElement,updateAddress=true) {

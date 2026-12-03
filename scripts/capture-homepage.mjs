@@ -12,9 +12,9 @@ try{
     const page=await browser.newPage({viewport:{width,height},isMobile:width<640,hasTouch:width<640,reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.addInitScript(()=>{
-      window.lab={lcp:0,cls:0};let session=0,start=0,last=0;
+      window.lab={lcp:0,cls:0,shifts:[]};let session=0,start=0,last=0;
       try{new PerformanceObserver(list=>{for(const entry of list.getEntries())window.lab.lcp=entry.startTime;}).observe({type:'largest-contentful-paint',buffered:true});}catch{}
-      try{new PerformanceObserver(list=>{for(const entry of list.getEntries()){if(entry.hadRecentInput)continue;if(entry.startTime-last>1000||entry.startTime-start>5000){start=entry.startTime;session=0;}session+=entry.value;last=entry.startTime;window.lab.cls=Math.max(window.lab.cls,session);}}).observe({type:'layout-shift',buffered:true});}catch{}
+      try{new PerformanceObserver(list=>{for(const entry of list.getEntries()){if(entry.hadRecentInput)continue;if(entry.startTime-last>1000||entry.startTime-start>5000){start=entry.startTime;session=0;}session+=entry.value;last=entry.startTime;window.lab.cls=Math.max(window.lab.cls,session);window.lab.shifts.push({value:entry.value,time:entry.startTime,sources:entry.sources.map(source=>({node:source.node?.id||source.node?.className,previous:[source.previousRect.x,source.previousRect.y,source.previousRect.width,source.previousRect.height],current:[source.currentRect.x,source.currentRect.y,source.currentRect.width,source.currentRect.height]}))});}}).observe({type:'layout-shift',buffered:true});}catch{}
     });
     await page.goto('http://127.0.0.1:4189/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(600);
     const metrics=await page.evaluate(()=>({...window.lab,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,domContentLoaded:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd}));
@@ -30,7 +30,7 @@ try{
       const overview=await page.evaluate(async encoded=>{const image=new Image();image.src='data:image/jpeg;base64,'+encoded;await image.decode();const canvas=document.createElement('canvas');canvas.width=600;canvas.height=Math.round(image.height*600/image.width);const context=canvas.getContext('2d');context.drawImage(image,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',.65).split(',')[1];},full.toString('base64'));
       emit(name+'-overview',Buffer.from(overview,'base64'));
       for(const id of ['featured-properties','property-concierge','architecture','about','contact']){
-        const shot=await page.locator('#'+id).screenshot({path:'test-results/homepage-review/'+name+'-'+id+'.jpg',type:'jpeg',quality:64});emit(name+'-'+id,shot);
+        const shot=await page.locator('#'+id).screenshot({path:'test-results/homepage-review/'+name+'-'+id+'.jpg',type:'jpeg',quality:64,style:'.signature-navbar,.skip-link{visibility:hidden!important}'});emit(name+'-'+id,shot);
       }
     }
     await page.close();

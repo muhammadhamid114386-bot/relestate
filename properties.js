@@ -40,11 +40,15 @@ export function filterProperties(items,criteria={},saved=[]) {
 }
 export function readCriteria(search) {
   const params=new URLSearchParams(search);
-  return {location:params.get('location')||'',type:params.get('type')||'',budget:budgetKey(params.get('budget')||''),size:params.get('size')||'',bedrooms:params.get('bedrooms')||'',features:(params.get('features')||'').split(',').filter(value=>featureOptions.includes(value)),saved:params.get('saved')==='1',sort:params.get('sort')||'featured'};
+  return normalizeCriteria({location:params.get('location')||'',type:params.get('type')||'',budget:params.get('budget')||'',size:params.get('size')||'',bedrooms:params.get('bedrooms')||'',features:(params.get('features')||'').split(','),saved:params.get('saved')==='1',sort:params.get('sort')||'featured'});
+}
+function normalizeCriteria(criteria) {
+  return {location:locations.includes(criteria.location)?criteria.location:'',type:Object.hasOwn(propertyTypes,criteria.type)||criteria.type==='modern'?criteria.type:'',budget:budgetKey(criteria.budget||''),size:/^\d+ (Marla|Kanal)$/.test(criteria.size||'')?criteria.size:'',bedrooms:/^[3-6]\+?$/.test(String(criteria.bedrooms||''))?String(criteria.bedrooms):'',features:[...new Set((criteria.features||[]).filter(value=>featureOptions.includes(value)))],saved:Boolean(criteria.saved),sort:['featured','price-low','price-high'].includes(criteria.sort)?criteria.sort:'featured'};
 }
 export function collectionUrl(criteria={}) {
+  criteria=normalizeCriteria(criteria);
   const params=new URLSearchParams();
-  for(const key of ['location','type','budget','size','bedrooms','sort'])if(criteria[key])params.set(key,key==='budget'?budgetKey(criteria[key]):criteria[key]);
+  for(const key of ['location','type','budget','size','bedrooms','sort'])if(criteria[key]&&!(key==='sort'&&criteria[key]==='featured'))params.set(key,criteria[key]);
   if(criteria.features?.length)params.set('features',criteria.features.join(','));
   if(criteria.saved)params.set('saved','1');
   return './properties.html'+(params.size?'?'+params:'');

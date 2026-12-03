@@ -21,6 +21,7 @@ export async function renderPages() {
   if(!source.includes('id="viewing-property"'))source=source.replace('<form id="viewing-form">','<form id="viewing-form"><label class="field viewing-property">Property (optional)<select id="viewing-property" name="property">'+propertyOptions+'</select></label>');
   if(!source.includes('id="search-browse"'))source=source.replace('<button class="hero-button hero-button-emerald" id="search-enquire">','<p id="search-match-count" class="search-match-count"></p><a class="editorial-link" id="search-browse" href="./properties.html">Explore matching concepts ↗</a><button class="hero-button hero-button-emerald" id="search-enquire">');
   source=source.replace('aria-label="View saved inspiration"','aria-label="View saved properties"');
+  source=source.replace('<select id="viewing-property" name="property">','<select id="viewing-property" name="property" aria-label="Viewing property">');
   source=source.replace('<a href="#about">Locations</a>','<a href="#locations">Locations</a>');
   source=source.replace('Tell us a little about your next move. Abdul Basit will take it from there.','Prepare a message in your browser. Nothing is sent automatically.');
   source=source.replace('The collection shows architectural inspiration. Live property availability is confirmed directly with Real Net.','The collection contains fictional demonstration homes. Current property availability needs direct confirmation.');

@@ -41,6 +41,6 @@ export function initConcierge({openEnquiry}) {
     return true;
   }
   form.addEventListener('submit',event=>{event.preventDefault();if(!readStep())return;if(index===7){index=0;values={type:'',location:'',budget:'',size:'',bedrooms:'',features:[]};}else index++;render();});
-  $('#wizard-back').addEventListener('click',()=>{if(index<6){const name=steps[index][0],data=new FormData(form);values[name]=name==='features'?data.getAll(name):data.get(name)||values[name];}index=Math.max(0,index-1);render();});
+  $('#wizard-back').addEventListener('click',()=>{if(index<6){const name=steps[index][0],data=new FormData(form);values[name]=name==='features'?data.getAll(name):(data.has(name)?data.get(name):values[name]);}index=Math.max(0,index-1);render();});
   render(false);
 }

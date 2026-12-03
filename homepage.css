@@ -161,6 +161,7 @@ html{scroll-behavior:auto;scroll-padding-top:108px}
 .gallery-image:hover img{transform:scale(1.025)}
 .specialist-grid{display:grid;grid-template-columns:.9fr 1fr;gap:90px;align-items:center}
 .specialist-visual{position:relative;align-self:stretch;min-height:570px}
+.specialist-visual{margin:0}
 .specialist-visual>img{width:100%;height:100%;object-fit:cover;border-radius:26px}
 .specialist-visual>figcaption{position:absolute;top:21px;left:21px;right:21px;font-size:10px;color:#fff;text-shadow:0 1px 6px #000}
 .specialist-identity{position:absolute;bottom:24px;left:24px;right:24px;padding:23px 25px;background:#f5f6f0f5;border-radius:17px;display:flex;flex-direction:column}
@@ -376,3 +377,13 @@ html{scroll-behavior:auto;scroll-padding-top:108px}
 @media(prefers-reduced-motion:reduce){.phase-two *,.phase-two *::before,.phase-two *::after{animation:none!important;transition:none!important}.motion-ready{opacity:1!important;transform:none!important;clip-path:none!important}.journey-steps::before{transform:none!important}}
 @media(max-width:640px){.listing-section h1{font-size:35px;letter-spacing:-1.5px;line-height:1.11}}
 @media(max-width:360px){.listing-section h1{font-size:32px}}
+.phase-two .feature-filter{align-self:start;padding-top:26px}
+.phase-two .feature-filter fieldset{position:static;min-width:0;width:100%;margin-top:12px;box-shadow:none;padding:15px}
+.phase-two .collection-filters{align-items:start}
+.phase-home .hero-button,.collection-page .hero-button{font-size:14px}
+.phase-home .intro-copy,.phase-home .section-aside,.phase-home .editorial-row p,.phase-home .flagship-description,.phase-home .journey-steps p,.phase-home .trust-grid p,.phase-home .faq-answer>p,.phase-home .seller-panel>div:last-child>p{font-size:15px}
+.phase-home .quiet-list>li{font-size:14px}
+.phase-home .location-bottom h3{max-width:none}
+.specialist-visual>figcaption{right:auto;max-width:calc(100% - 42px);padding:7px 10px;background:#103d30b3;border-radius:6px;text-shadow:none}
+@media(max-width:640px){.phase-home .editorial-link{font-size:12px}.phase-home .save-inline{font-size:12px}.footer-columns a,.footer-columns button{min-height:44px}}
+@media(max-width:360px){.phase-two .feature-filter{padding-top:0}}
