@@ -140,7 +140,7 @@ menuToggle.addEventListener('click', () => {
 });
 $$('#mobile-nav a').forEach(anchor => anchor.addEventListener('click', closeMenu));
 document.addEventListener('click', event => {
-  if (!event.target.closest('.header')) closeMenu();
+  if (!event.composedPath().includes($('.header'))) closeMenu();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
