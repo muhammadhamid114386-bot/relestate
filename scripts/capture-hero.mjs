@@ -4,6 +4,10 @@ import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const server = spawn(process.execPath,['server.mjs','--dist'],{env:{...process.env,PORT:'4188'},stdio:'ignore'});
 let browser;
+function logReview(name, image) {
+  const encoded=image.toString('base64'),size=6000,total=Math.ceil(encoded.length/size);
+  for(let index=0;index<total;index++)console.log('HERO_REVIEW_IMAGE '+JSON.stringify({name,index,total,data:encoded.slice(index*size,(index+1)*size)}));
+}
 try {
   for(let i=0;i<40;i++){try{if((await fetch('http://127.0.0.1:4188')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   browser=await chromium.launch();
@@ -37,9 +41,17 @@ try {
     await page.goto('http://127.0.0.1:4188/');
     await page.evaluate(()=>document.fonts.ready);
     const image=await page.locator('.hero-signature').screenshot({path:'test-results/hero-review/'+name+'.jpg',type:'jpeg',quality:62});
-    const encoded=image.toString('base64');const size=6000;const total=Math.ceil(encoded.length/size);
-    for(let index=0;index<total;index++)console.log('HERO_REVIEW_IMAGE '+JSON.stringify({name,index,total,data:encoded.slice(index*size,(index+1)*size)}));
+    logReview(name,image);
     await page.close();
   }
+  await desktop.locator('.nav-dropdown summary').first().hover();
+  await desktop.locator('.nav-dropdown[open] .nav-dropdown-panel').waitFor();
+  logReview('dropdown',await desktop.screenshot({path:'test-results/hero-review/dropdown.jpg',type:'jpeg',quality:68}));
+  await desktop.mouse.move(20,180);
+  await desktop.emulateMedia({reducedMotion:'no-preference'});
+  await desktop.evaluate(()=>scrollTo({top:300,behavior:'instant'}));
+  await desktop.waitForTimeout(600);
+  logReview('scroll',await desktop.screenshot({path:'test-results/hero-review/scroll.jpg',type:'jpeg',quality:68}));
+  console.log('SCROLL_REVIEW_STATE '+JSON.stringify(await desktop.evaluate(()=>({parallax:document.querySelector('.hero-signature').style.getPropertyValue('--hero-parallax'),navbar:getComputedStyle(document.querySelector('.signature-navbar')).backdropFilter,classes:document.querySelector('.signature-navbar').className}))));
 } finally { await browser?.close();server.kill(); }
 

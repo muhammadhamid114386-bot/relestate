@@ -92,3 +92,83 @@ test('intro leaves no blocking overlay and respects reduced motion',async({page}
   await expect(page.locator('#hero-title')).toBeVisible();
 });
 
+test('navigation opens on hover, keeps the panel reachable and switches between menus', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Fine-pointer desktop navigation');
+  await page.goto('/');
+  const properties = page.locator('.nav-dropdown').nth(0);
+  const locations = page.locator('.nav-dropdown').nth(1);
+  await properties.locator('summary').hover();
+  await expect(properties).toHaveAttribute('open', '');
+  await properties.getByRole('button', { name: 'Modern retreats', exact: true }).hover();
+  await page.waitForTimeout(230);
+  await expect(properties).toHaveAttribute('open', '');
+  await locations.locator('summary').hover();
+  await expect(locations).toHaveAttribute('open', '');
+  await expect(properties).not.toHaveAttribute('open', '');
+  await page.mouse.move(20, 180);
+  await expect(locations).not.toHaveAttribute('open', '');
+  await locations.locator('summary').hover();
+  await locations.getByRole('button', { name: 'Overseas Block', exact: true }).click();
+  await expect(page.locator('#hero-location')).toHaveValue('Overseas Block');
+  await expect(locations).not.toHaveAttribute('open', '');
+});
+
+test('dropdowns retain keyboard and click access with Escape focus restoration', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Desktop disclosure controls');
+  await page.goto('/');
+  await expect(page.locator('#brand-intro')).toBeHidden();
+  const dropdown = page.locator('.nav-dropdown').first();
+  const summary = dropdown.locator('summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(summary).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Tab');
+  await expect(dropdown.getByRole('button').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dropdown).not.toHaveAttribute('open', '');
+  await expect(summary).toBeFocused();
+  // Touch-style clicks without hover still use the native disclosure behavior.
+  await page.evaluate(() => document.querySelector('.nav-dropdown summary').click());
+  await expect(dropdown).toHaveAttribute('open', '');
+  await page.locator('#hero-title').click();
+  await expect(dropdown).not.toHaveAttribute('open', '');
+});
+
+test('scroll gently moves the scene, aligns the refractive card and keeps a blurred floating navbar visible', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('#brand-intro')).toBeHidden();
+  await page.evaluate(async () => {
+    await document.querySelector('#hero-image').decode();
+    await Promise.all(document.querySelector('#hero-image').getAnimations().map(animation => animation.finished));
+  });
+  const sceneTop = () => page.evaluate(() => document.querySelector('#hero-image').getBoundingClientRect().top - document.querySelector('.hero-signature').getBoundingClientRect().top);
+  const initial = await sceneTop();
+  const navHeight = await page.locator('.signature-navbar').evaluate(nav => nav.getBoundingClientRect().height);
+  await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+  await expect(page.locator('.signature-navbar')).toHaveClass(/is-scrolled/);
+  await expect.poll(async () => (await sceneTop()) - initial).toBeGreaterThan(4);
+  expect((await sceneTop()) - initial).toBeLessThan(48);
+  await expect.poll(() => page.locator('.signature-navbar').evaluate(nav => nav.getBoundingClientRect().height)).toBeLessThan(navHeight);
+  const glass = await page.locator('.signature-navbar').evaluate(nav => ({position:getComputedStyle(nav).position,blur:getComputedStyle(nav).backdropFilter,top:nav.getBoundingClientRect().top}));
+  expect(glass.position).toBe('fixed');expect(glass.blur).toContain('blur(16px)');expect(glass.top).toBeLessThan(17);
+  await expect.poll(() => page.evaluate(() => {
+    const source = document.querySelector('#hero-image'), rect = source.getBoundingClientRect();
+    const scale = Math.max(rect.width / source.naturalWidth, rect.height / source.naturalHeight);
+    const [px,py] = getComputedStyle(source).objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    const duplicate = document.querySelector('.optical-image').getBoundingClientRect();
+    return Math.abs(duplicate.y - (rect.y + (rect.height - source.naturalHeight * scale) * py)) + Math.abs(duplicate.x - (rect.x + (rect.width - source.naturalWidth * scale) * px));
+  })).toBeLessThan(2);
+  await page.evaluate(() => scrollTo({ top: document.querySelector('.hero-signature').offsetHeight + 400, behavior: 'instant' }));
+  await expect.poll(() => page.locator('.signature-navbar').evaluate(nav => {
+    const rect = nav.getBoundingClientRect();
+    return Boolean(document.elementFromPoint(rect.x + 40, rect.y + rect.height / 2)?.closest('.signature-navbar'));
+  })).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect.poll(() => page.locator('.hero-scene').evaluate(scene => getComputedStyle(scene).transform)).toBe('none');
+  const still = await sceneTop();
+  await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+  expect(Math.abs((await sceneTop()) - still)).toBeLessThan(1);
+});
+

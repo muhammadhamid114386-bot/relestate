@@ -94,7 +94,7 @@ export class OpticalGlass {
     } catch { this.fallback(); }
   }
   update() {
-    if (!this.source.naturalWidth || !this.layer) return;
+    if (!this.source.naturalWidth || !this.layer || !this.filter || this.surface.classList.contains('optical-fallback')) return;
     const heroBox = this.hero.getBoundingClientRect();
     const card = this.surface.getBoundingClientRect();
     const imageBox = this.source.getBoundingClientRect();

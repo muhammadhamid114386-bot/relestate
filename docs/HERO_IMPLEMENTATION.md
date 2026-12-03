@@ -30,21 +30,26 @@ A padded duplicate of the actual hero image is aligned using its natural size, o
 
 A cached canvas displacement map derives from a rounded-rectangle signed distance field. The middle remains neutral; displacement increases within the outer 24px. SVG feDisplacementMap applies a scale of 28 only to this background layer. Foreground text, icons, buttons and the property photo remain separate and undistorted.
 
-ResizeObserver updates geometry on layout changes. A short animation-frame alignment pass follows the initial image settlement, then stops; there is no permanent rendering loop. The optical shell stays stationary on hover.
+ResizeObserver updates geometry on layout changes. A short animation-frame alignment pass follows the initial image settlement, then stops. Scroll frames also align the lens with the transformed scene. There is no permanent rendering loop. The optical shell stays stationary on hover.
 
-Unsupported rendering uses a clearly tinted surface with the same material edges. There is no CSS blur, Gaussian blur, random turbulence, or full-screen WebGL effect. This is a web approximation, not native Apple Liquid Glass.
+Unsupported lens rendering uses a clearly tinted surface with the same material edges. The property card has layered emerald tint, a broad quiet reflection, fine illuminated edges and a grounded shadow. The card does not use CSS blur, Gaussian blur, random turbulence or full-screen WebGL. This is a web approximation, not native Apple Liquid Glass.
+
+At the user's request, the navbar uses 16px backdrop blur with mild saturation and a reflective translucent fill. It is fixed from first paint, then moves into a narrower, shorter ivory glass shape after 72px of scroll. It stays visible beyond the hero, with a slightly denser fill over page content. Browsers without backdrop-filter receive a readable tinted surface.
 
 ## Interactions and motion
 
 - Intro plays once per session, takes at most 1.4 seconds, has a skip control, and is omitted for reduced motion or unavailable storage.
 - Headline lines rise 18px over 600ms with a small stagger. Background scale settles from 1.035 over 1.4 seconds.
-- Navigation dropdowns close on Escape and selection. The phone menu manages focus and restores body scrolling.
+- Properties and Locations open on fine-pointer hover as well as native click/keyboard activation. A 180ms leave delay and an invisible bridge keep the panels reachable; Escape, selection and outside click close them. Hover never intercepts touch activation. The phone menu manages focus and restores body scrolling.
+- Native page scrolling drives a gently damped background translation, limited to 52px on desktop and 26px on phones, plus at most 1.8% depth scale. An overscanned scene keeps the edges covered. The foreground stays steady, the optical reproduction follows the scene, and the rendering loop stops after settling or when the hero leaves the viewport. Reduced motion disables the scene movement immediately.
 - Search previews actual selected location, size and budget; it transfers them into the existing editable enquiry. It does not fabricate listing results.
 - Viewing requests create an editable preview before the visitor chooses WhatsApp. No appointment is automatically confirmed and no message is automatically sent.
 - Featured card details are explicitly fictional demonstration content: The Amber House, Overseas Block, 10 Marla, five beds and six baths. They are not verified inventory.
 - Bookmark navigation uses the existing saved-inspiration collection.
 
 ## Verification and limits
+
+The refinement also checks hover panel reachability, keyboard focus, bounded parallax, optical alignment during scroll, persistent navigation beyond the hero, backdrop blur and live reduced-motion changes. Desktop, mobile, dropdown and scroll screenshots support visual review.
 
 The quality workflow runs the production build, unit checks, Chromium desktop/mobile interactions, thirteen viewport configurations including 1280 × 600, and a pixel comparison with the optical displacement switched on and off. It then verifies the live Vercel alias and every public asset.
 

@@ -7,29 +7,78 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   const $$ = selector => [...document.querySelectorAll(selector)];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const lens = new OpticalGlass($('#featured-residence'), hero, $('#hero-image'));
-  window.addEventListener('pagehide', () => lens.destroy(), { once: true });
   const header = $('.signature-navbar');
-  let scrollFrame;
-  const updateHeader = () => {
+  let scrollFrame = 0, currentDepth = 0, lastFrame = 0;
+  const updateScroll = now => {
     scrollFrame = 0;
-    header.classList.toggle('is-scrolled', hero.getBoundingClientRect().bottom < 100);
+    if (document.hidden) return;
+    const box = hero.getBoundingClientRect();
+    header.classList.toggle('is-scrolled', scrollY > 72);
+    header.classList.toggle('is-over-content', box.bottom < 100);
+    if (box.bottom <= 0 || box.top >= innerHeight) { lastFrame = 0; return; }
+    const target = reduced.matches ? 0 : Math.min(1, Math.max(0, -box.top / Math.min(box.height, innerHeight)));
+    const elapsed = lastFrame ? Math.min(now - lastFrame, 64) : 16.7;
+    lastFrame = now;
+    currentDepth += (target - currentDepth) * (1 - Math.exp(-elapsed / 75));
+    if (reduced.matches || Math.abs(target - currentDepth) < .0005) currentDepth = target;
+    const travel = matchMedia('(max-width:640px)').matches ? 26 : 52;
+    hero.style.setProperty('--hero-parallax', (currentDepth * travel).toFixed(3) + 'px');
+    hero.style.setProperty('--hero-depth', (1 + currentDepth * .018).toFixed(5));
+    // Read the transformed image only after its position is updated, keeping the lens attached.
+    if (lens.surface.getBoundingClientRect().bottom > 0) lens.update();
+    if (currentDepth !== target) scrollFrame = requestAnimationFrame(updateScroll);
+    else lastFrame = 0;
   };
-  addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeader); }, { passive: true });
-  updateHeader();
+  const queueScroll = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll); };
+  addEventListener('scroll', queueScroll, { passive: true });
+  addEventListener('resize', queueScroll, { passive: true });
+  addEventListener('pageshow', queueScroll);
+  document.addEventListener('visibilitychange', queueScroll);
+  reduced.addEventListener('change', queueScroll);
+  queueScroll();
 
   const dropdowns = $$('.nav-dropdown');
-  const closeDropdowns = () => dropdowns.forEach(item => { item.open = false; });
+  const hoverPointer = matchMedia('(hover:hover) and (pointer:fine)');
+  const hoverTimers = new Map();
+  const cancelClose = item => { clearTimeout(hoverTimers.get(item)); hoverTimers.delete(item); };
+  const closeDropdowns = () => dropdowns.forEach(item => { cancelClose(item); item.open = false; });
   dropdowns.forEach(item => {
+    const summary = item.querySelector('summary');
+    summary.setAttribute('aria-expanded', 'false');
+    item.addEventListener('pointerenter', event => {
+      if (!hoverPointer.matches || event.pointerType === 'touch') return;
+      cancelClose(item);
+      dropdowns.forEach(other => { if (other !== item) { cancelClose(other); other.open = false; } });
+      item.open = true;
+    });
+    item.addEventListener('pointerleave', event => {
+      if (!hoverPointer.matches || event.pointerType === 'touch') return;
+      cancelClose(item);
+      hoverTimers.set(item, setTimeout(() => {
+        hoverTimers.delete(item);
+        if (!item.contains(document.activeElement)) item.open = false;
+      }, 180));
+    });
+    item.addEventListener('focusin', () => cancelClose(item));
+    item.addEventListener('focusout', event => {
+      if (!item.contains(event.relatedTarget) && !item.matches(':hover')) item.open = false;
+    });
     item.addEventListener('toggle', () => {
-      item.querySelector('summary').setAttribute('aria-expanded', String(item.open));
+      summary.setAttribute('aria-expanded', String(item.open));
       if (item.open) dropdowns.forEach(other => { if (other !== item) other.open = false; });
     });
     item.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { item.open = false; item.querySelector('summary').focus(); }
+      if (event.key === 'Escape') { cancelClose(item); item.open = false; summary.focus(); }
     });
   });
   document.addEventListener('click', event => {
     if (!event.composedPath().includes(header)) closeDropdowns();
+  });
+  hoverPointer.addEventListener('change', () => { if (!hoverPointer.matches) closeDropdowns(); });
+  window.addEventListener('pagehide', event => {
+    cancelAnimationFrame(scrollFrame); scrollFrame = 0; lastFrame = 0;
+    hoverTimers.forEach(clearTimeout); hoverTimers.clear();
+    if (!event.persisted) lens.destroy();
   });
   $$('[data-collection-filter]').forEach(button => button.addEventListener('click', () => {
     closeDropdowns();
