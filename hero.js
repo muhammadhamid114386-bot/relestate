@@ -125,23 +125,56 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   $('#hero-property-details').addEventListener('click', showFeatured);
 
   const intro = $('#brand-intro');
-  let played = false, introTimer;
+  let played = false, introTimer, revealTimer, introActive = false;
+  let introSiblings = [], introFocus;
   try { played = sessionStorage.getItem('realnet-signature-intro') === 'played'; } catch { played = true; }
+  const revealHero = () => {
+    if (reduced.matches) return;
+    hero.style.setProperty('--hero-delay', '100ms');
+    hero.classList.add('hero-has-motion');
+  };
   const dismissIntro = () => {
     clearTimeout(introTimer);
+    clearTimeout(revealTimer);
+    const returnFocus = intro.contains(document.activeElement);
     intro.hidden = true;
-    hero.style.setProperty('--hero-delay', '100ms');
+    intro.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('intro-active');
+    introSiblings.forEach(element => { element.inert = false; });
+    introSiblings = [];
+    if (introActive) {
+      introActive = false;
+      revealHero();
+      if (returnFocus) {
+        const destination = introFocus && introFocus !== document.body ? introFocus : header.querySelector('a');
+        destination?.focus({ preventScroll: true });
+      }
+    }
   };
   $('#skip-intro').addEventListener('click', dismissIntro);
+  intro.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dismissIntro();
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      $('#skip-intro').focus({ preventScroll: true });
+    }
+  });
   if (!reduced.matches) {
-    hero.classList.add('hero-has-motion');
     if (!played) {
       try { sessionStorage.setItem('realnet-signature-intro', 'played'); } catch {}
-      hero.style.setProperty('--hero-delay', '600ms');
+      introActive = true;
+      introFocus = document.activeElement;
+      introSiblings = [...document.body.children].filter(element => element !== intro && !['SCRIPT', 'STYLE', 'SVG'].includes(element.tagName) && !element.inert);
+      introSiblings.forEach(element => { element.inert = true; });
+      document.documentElement.classList.add('intro-active');
       intro.hidden = false;
-      introTimer = setTimeout(dismissIntro, 1400);
-    }
+      intro.setAttribute('aria-hidden', 'false');
+      intro.focus({ preventScroll: true });
+      revealTimer = setTimeout(revealHero, 4700);
+      introTimer = setTimeout(dismissIntro, 6200);
+    } else revealHero();
   }
+  addEventListener('pagehide', dismissIntro);
   reduced.addEventListener('change', event => { if (event.matches) { dismissIntro(); hero.classList.remove('hero-has-motion'); } });
 }
 

@@ -30,6 +30,8 @@ Most layouts are open editorial compositions. The concierge and cinematic galler
 
 The shared property cards now use a matte mineral/ivory shell, inset architectural photography, a quiet sage outline, clear category/disclosure text, visible specification labels and larger numerals. Price typography separates the currency from the amount. Squared bookmark controls show a solid emerald saved state, and a labelled Details action replaces the anonymous circular arrow. Homepage and collection cards share this component and retain their existing save and preview behavior.
 
+The first-visit entrance is a 6.2-second architectural door sequence in emerald and ivory: a drawn portal, staggered wordmark reveal, a deliberate brand pause and two panels opening onto the hero. Hero motion begins with the door opening. Skip and Escape dismiss immediately; background interaction and scrolling are restored after every exit. It plays once per session and is bypassed for reduced motion or unavailable session storage.
+
 The homepage itself is generated as static HTML. Property records, shared card rendering, gallery media, matching logic, UI helpers, viewing, selling and enquiry behavior live in separate modules. Original hero styling and its optical material remain in place. A necessary stability refinement aligns the duplicated glass backdrop with transforms, revealing it only after decoding; this prevents its initial positioning from being counted as a layout shift without changing the glass composition.
 
 ## Data and functionality
