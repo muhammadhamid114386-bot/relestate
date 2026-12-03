@@ -1,16 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { homes, filterHomes, createEnquiryMessage, createWhatsAppUrl } from '../data.js';
+import { createEnquiryMessage, createWhatsAppUrl } from '../data.js';
+import { properties,filterProperties,getProperty,formatPrice,collectionUrl,readCriteria,matchMessage } from '../properties.js';
 
-test('inspiration filters respect categories, saved state, and missing IDs', () => {
-  assert.equal(filterHomes(homes, 'all').length, 3);
-  assert.ok(filterHomes(homes, 'family').every(home => home.category === 'family'));
-  assert.equal(filterHomes(homes, 'family').length, 1);
-  assert.equal(filterHomes(homes, 'modern').length, 2);
-  assert.deepEqual(filterHomes(homes, 'saved', []), []);
-  assert.deepEqual(filterHomes(homes, 'saved', ['missing', homes[1].id]), [homes[1]]);
-  assert.equal(homes.length, 3, 'filtering must not mutate source data');
+test('one disclosed dataset supports numeric filtering, features and saved IDs',()=>{
+  assert.equal(properties.length,6);assert.equal(new Set(properties.map(item=>item.id)).size,6);
+  assert.ok(properties.every(item=>item.isDemo&&!item.isVerified&&item.availability==='illustrative'&&Number.isFinite(item.pricePKR)));
+  const exact=filterProperties(properties,{location:'Overseas Block',size:'10 Marla',bedrooms:'5+',budget:'3-5',features:['Garden']});
+  assert.deepEqual(exact.map(item=>item.id),['amber-house']);
+  assert.equal(getProperty('amber-house').pricePKR,48500000);
+  assert.equal(filterProperties(properties,{budget:'under-2'}).length,0);
+  assert.equal(filterProperties(properties,{type:'furnished'}).length,2);
+  assert.equal(filterProperties(properties,{type:'furnished',budget:'3-5',features:['Garden']}).length,0);
+  assert.deepEqual(filterProperties(properties,{saved:true},['missing','urban-retreat']).map(item=>item.id),['urban-retreat']);
+  assert.deepEqual(filterProperties(properties,{size:'1 Kanal'}).map(item=>item.id),['horizon-villa']);
+  const sorted=filterProperties(properties,{sort:'price-low'});assert.equal(sorted[0].id,'courtyard-residence');assert.equal(sorted.at(-1).id,'horizon-villa');
+  assert.equal(properties.length,6);assert.equal(formatPrice(48500000),'PKR 4.85 Crore');
+});
+
+test('collection URLs round-trip selected preferences and concierge copy uses real choices',()=>{
+  const values={location:'Overseas Block',type:'designer',budget:'3-5',size:'10 Marla',bedrooms:'5+',features:['Garden','Parking'],saved:true,sort:'price-high'};
+  assert.deepEqual(readCriteria(new URL(collectionUrl(values),'https://example.com').search),values);
+  const message=matchMessage(values);assert.match(message,/Designer house/);assert.match(message,/Garden, Parking/);assert.match(message,/fictional|illustrative/);assert.doesNotMatch(message,/AI|confirmed booking|received your enquiry/);
 });
 
 test('buyer brief preserves international names and encodes WhatsApp safely', () => {
@@ -53,13 +65,14 @@ test('document links resolve, IDs are unique, and images have accessibility meta
     assert.match(image, /\bheight="/);
   }
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /Stock images for inspiration/);
+  assert.match(html, /fictional demonstration|fictional demonstration data/);
+  assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.doesNotMatch(html, /href="#"|lorem ipsum|onclick=/i);
   assert.match(html, /name="consent" required/);
 });
 
 test('CSS honours reduced motion and keeps blur on the navigation backdrop', async () => {
-  const css = (await Promise.all(['styles.css','hero.css'].map(file => readFile(new URL('../' + file, import.meta.url), 'utf8')))).join('\n');
+  const css = (await Promise.all(['styles.css','hero.css','homepage.css'].map(file => readFile(new URL('../' + file, import.meta.url), 'utf8')))).join('\n');
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /backdrop-filter:\s*blur\(16px\)/);
   assert.doesNotMatch(css, /(?:^|[;{])\s*filter:\s*blur/);

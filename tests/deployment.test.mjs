@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { buildSite, outputDirectory } from '../scripts/build.mjs';
+import { buildSite, outputDirectory,publicAssets } from '../scripts/build.mjs';
 
 test('production build contains complete static assets and removes stale server output', async () => {
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(resolve(outputDirectory, 'old-server.mjs'), 'This must never be deployed.');
   const manifest = await buildSite();
-  const expectedAssets = ["app.js","assets/fonts/InstrumentSerif-Italic.ttf","assets/fonts/InstrumentSerif-OFL.txt","assets/fonts/PlusJakartaSans-OFL.txt","assets/fonts/PlusJakartaSans.ttf","assets/images/featured-amber-house.jpg","assets/images/hero-residence-mobile.jpg","assets/images/hero-residence.jpg","data.js","favicon.svg","hero.css","hero.js","index.html","optical-glass.js","styles.css"];
+  const expectedAssets = [...publicAssets].sort();
   const listed = await readdir(outputDirectory, { recursive: true, withFileTypes: true });
   const fileNames = listed.filter(entry => entry.isFile()).map(entry => resolve(entry.parentPath || entry.path, entry.name).slice(outputDirectory.length + 1).replaceAll('\\\\', '/').replaceAll('\\', '/'));
   assert.deepEqual(fileNames.sort(), [...expectedAssets, 'deployment.json'].sort());

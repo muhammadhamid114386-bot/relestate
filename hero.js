@@ -1,6 +1,6 @@
 import { OpticalGlass } from './optical-glass.js';
 
-export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved, showFeatured }) {
+export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved, showFeatured, discoverProperties, browseProperties }) {
   const hero = document.querySelector('.hero-signature');
   if (!hero) return;
   const $ = selector => document.querySelector(selector);
@@ -83,8 +83,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   });
   $$('[data-collection-filter]').forEach(button => button.addEventListener('click', () => {
     closeDropdowns();
-    $('.filter[data-filter="' + button.dataset.collectionFilter + '"]').click();
-    $('#collection').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+    browseProperties(button.dataset.collectionFilter);
   }));
   $$('[data-hero-area]').forEach(button => button.addEventListener('click', () => {
     $('#hero-location').value = button.dataset.heroArea;
@@ -114,6 +113,9 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
       const row = document.createElement('div'), term = document.createElement('dt'), detail = document.createElement('dd');
       term.textContent = label; detail.textContent = value; row.append(term, detail); summary.append(row);
     });
+    const discovery = discoverProperties({ location: values.location, size: values.size, budget: values.budget });
+    $('#search-match-count').textContent = discovery.matches.length + ' illustrative homes match your preferences. Current availability requires confirmation.';
+    $('#search-browse').href = discovery.url;
     openDialog($('#search-dialog'));
   });
   $('#search-enquire').addEventListener('click', () => {
@@ -121,50 +123,6 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
     openEnquiry('buy', 'Please share current homes that match these preferences.', { ...searchPreferences, returnFocus: searchTrigger });
   });
   $('#hero-property-details').addEventListener('click', showFeatured);
-
-  let viewingTrigger, viewingDetails, viewingMessage = '';
-  $$('[data-viewing]').forEach(button => button.addEventListener('click', () => {
-    const fromMenu = Boolean(button.closest('#mobile-nav'));
-    viewingTrigger = fromMenu ? $('#menu-toggle') : button;
-    closeMenu(); closeDropdowns();
-    $('#viewing-form').reset();
-    $('#viewing-form select[name=location]').value = $('#hero-location').value;
-    $('#viewing-form').hidden = false;
-    $('#viewing-preview').hidden = true;
-    openDialog($('#viewing-dialog'));
-  }));
-  $('#viewing-dialog').addEventListener('close', () => {
-    if (!document.querySelector('dialog[open]')) viewingTrigger?.focus({ preventScroll: true });
-  });
-  const now = new Date();
-  $('#viewing-date').min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-  $('#viewing-form').addEventListener('submit', event => {
-    event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    viewingDetails = Object.fromEntries(new FormData(event.currentTarget));
-    viewingMessage = [
-      'I would like to request a property viewing.',
-      'Preferred area: ' + viewingDetails.location,
-      'Viewing type: ' + viewingDetails.mode,
-      'Preferred date: ' + (viewingDetails.date || 'Flexible'),
-      'Preferred time: ' + viewingDetails.time,
-      viewingDetails.message.trim() ? 'Additional details: ' + viewingDetails.message.trim() : '',
-      '',
-      'Please confirm current availability and suitable arrangements.'
-    ].filter((line,index,all) => line || all[index - 1]).join('\n');
-    $('#viewing-message').textContent = viewingMessage;
-    $('#viewing-form').hidden = true;
-    $('#viewing-preview').hidden = false;
-    $('#viewing-enquire').focus();
-  });
-  $('#viewing-edit').addEventListener('click', () => {
-    $('#viewing-preview').hidden = true; $('#viewing-form').hidden = false;
-    $('#viewing-form select').focus();
-  });
-  $('#viewing-enquire').addEventListener('click', () => {
-    $('#viewing-dialog').close();
-    openEnquiry('buy', viewingMessage, { area: viewingDetails.location, returnFocus: viewingTrigger });
-  });
 
   const intro = $('#brand-intro');
   let played = false, introTimer;
