@@ -131,3 +131,19 @@ test('server blocks private project files, malformed paths, and unsupported meth
   const response = await request.get('/');
   expect(response.headers()['content-security-policy']).toContain("object-src 'none'");
 });
+
+test('small phones and tablets keep content and enquiry fields inside the viewport', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Additional responsive boundaries');
+  await page.goto('/');
+  for (const width of [320, 375, 768, 1024]) {
+    await page.setViewportSize({ width, height: 850 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.setViewportSize({ width: 320, height: 750 });
+  await page.locator('#concierge-start').click();
+  await expect(page.locator('#enquiry-dialog')).toBeVisible();
+  expect(await page.locator('#enquiry-dialog').evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth)).toBe(true);
+  await page.getByLabel('Preferred area', { exact: true }).selectOption({ label: 'Overseas Block' });
+  await expect(page.locator('#enquiry-area')).toHaveValue('Overseas Block');
+  await page.keyboard.press('Escape');
+});
