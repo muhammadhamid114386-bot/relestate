@@ -56,6 +56,7 @@ Gallery controls support previous/next, arrow keys, Escape and focus restoration
 - property-ui.js, concierge.js, gallery.js, viewing.js, seller.js, ui.js: functional modules.
 - app.js: shared enquiry, menu, FAQ, information dialogs and bootstrap.
 - hero.js: collection integration; viewing logic now lives in the shared viewing module.
+- hero.css and optical-glass.js: transform-based backdrop alignment and decode readiness, preserving the optical material while removing its initial layout shift.
 - scripts/build.mjs: explicit static allowlist and deterministic page rendering.
 - tests and capture scripts: unit checks, browser journeys and responsive screenshots.
 
@@ -72,7 +73,29 @@ No benchmark's branding, photographs, claims or statistics were copied.
 
 ## Verification
 
-The local production build and JavaScript syntax checks run without application runtime dependencies. Dedicated browser checks cover matching, collection filters, saved IDs, preview routes, gallery focus, virtual viewing, seller editing, consent, disclosures and responsive boundaries. Exact browser results and lab snapshots are recorded after the final review.
+The local production build and JavaScript syntax checks run without application runtime dependencies. Dedicated browser checks cover matching, collection filters, saved IDs, preview routes, gallery focus, virtual viewing, seller editing, consent, disclosures and responsive boundaries.
+
+Final runtime validation: https://github.com/muhammadhamid114386-bot/relestate/actions/runs/47085287459
+
+- 10 unit/static checks passed.
+- Syntax checks passed for 28 JavaScript source and test modules.
+- 49 Chromium browser checks passed. Three intentional project-specific skips cover desktop hover/keyboard disclosures on phone emulation and the phone menu on desktop.
+- The production build contains 26 allowlisted public assets and no server function.
+- All fourteen below-the-fold image placements loaded at all four screenshot sizes; there were no homepage runtime exceptions.
+- Optical pixel comparison changed 11,195 perimeter samples and zero centre samples, confirming refraction with a stable foreground.
+- Desktop, laptop, tablet and phone captures were reviewed, including individual property, concierge, architecture, specialist and footer compositions. Responsive bounds also passed at 320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440 and 1920px, plus short-laptop hero cases.
+- This plain JavaScript project has no dedicated ESLint or TypeScript configuration. Syntax, static/data tests and real browser checks are the checks actually performed; no separate lint/type-check pass is claimed.
+
+Unthrottled local Chromium snapshots from that run:
+
+| Viewport | LCP | FCP | Observed CLS |
+| --- | ---: | ---: | ---: |
+| 1440 × 900 | 280 ms | 184 ms | 0 |
+| 1280 × 720 | 236 ms | 140 ms | 0 |
+| 768 × 1024 | 172 ms | 128 ms | 0 |
+| 390 × 844 | 164 ms | 112 ms | 0 |
+
+The earlier optical-image alignment contributed 0.10–0.16 to observed layout shift on wider screens. Decoding before reveal and aligning with transforms removed it in this sample. These measurements describe the test environment; they are not public-network or real-user guarantees.
 
 Full-page desktop (1440×900), laptop (1280×720), tablet (768×1024) and mobile (390×844) captures are saved by the quality workflow. Individual sections receive additional desktop and mobile captures.
 
