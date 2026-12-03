@@ -38,4 +38,11 @@ try{
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4189/properties.html');
   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(image=>image.closest('#collection-results')).map(image=>image.decode().catch(()=>{})));});
   emit('collection',await page.screenshot({path:'test-results/homepage-review/collection.jpg',type:'jpeg',quality:65,fullPage:true}));
+  emit('property-cards-desktop',await page.locator('#collection-results').screenshot({path:'test-results/homepage-review/property-cards-desktop.jpg',type:'jpeg',quality:72}));
+  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await phone.goto('http://127.0.0.1:4189/properties.html');await phone.evaluate(()=>document.fonts.ready);
+  const first=phone.locator('#collection-results .property-card').first();await first.scrollIntoViewIfNeeded();await first.locator('img').evaluate(image=>image.decode());
+  emit('property-card-mobile',await first.screenshot({path:'test-results/homepage-review/property-card-mobile.jpg',type:'jpeg',quality:76}));
+  await first.locator('[data-save]').click();
+  emit('property-card-saved',await first.screenshot({path:'test-results/homepage-review/property-card-saved.jpg',type:'jpeg',quality:76}));
 }finally{await browser?.close();server.kill();}

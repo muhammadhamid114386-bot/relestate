@@ -150,6 +150,7 @@ test('scroll gently moves the scene, aligns the refractive card and keeps a blur
   await expect.poll(async () => (await sceneTop()) - initial).toBeGreaterThan(4);
   expect((await sceneTop()) - initial).toBeLessThan(48);
   await expect.poll(() => page.locator('.signature-navbar').evaluate(nav => nav.getBoundingClientRect().height)).toBeLessThan(navHeight);
+  await expect.poll(() => page.locator('.signature-navbar').evaluate(nav => nav.getBoundingClientRect().top)).toBeLessThan(17);
   const glass = await page.locator('.signature-navbar').evaluate(nav => ({position:getComputedStyle(nav).position,blur:getComputedStyle(nav).backdropFilter,top:nav.getBoundingClientRect().top}));
   expect(glass.position).toBe('fixed');expect(glass.blur).toContain('blur(16px)');expect(glass.top).toBeLessThan(17);
   await expect.poll(() => page.evaluate(() => {
