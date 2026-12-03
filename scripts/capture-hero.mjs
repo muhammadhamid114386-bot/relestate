@@ -11,9 +11,9 @@ try {
   const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const errors=[];desktop.on('pageerror',error=>errors.push(error.message));
   await desktop.goto('http://127.0.0.1:4188/',{waitUntil:'domcontentloaded'});
-  await desktop.evaluate(()=>document.fonts.ready);
+  await desktop.evaluate(async()=>{await document.fonts.ready;await document.fonts.load('800 64px "Plus Jakarta Sans"');await document.fonts.load('italic 64px "Instrument Serif"');});
   await desktop.waitForTimeout(1200);
-  console.log('HERO_RENDER_STATE '+JSON.stringify(await desktop.evaluate(()=>({mode:document.querySelector('#featured-residence')?.dataset.glassMode,canvas:typeof CanvasRenderingContext2D,svg:typeof SVGFEDisplacementMapElement,thumbnails:document.querySelectorAll('.thumbnail').length})))+' ERRORS '+JSON.stringify(errors));
+  console.log('HERO_RENDER_STATE '+JSON.stringify(await desktop.evaluate(()=>({mode:document.querySelector('#featured-residence')?.dataset.glassMode,canvas:typeof CanvasRenderingContext2D,svg:typeof SVGFEDisplacementMapElement,fonts:[...document.fonts].map(f=>({family:f.family,style:f.style,status:f.status})),thumbnails:document.querySelectorAll('.thumbnail').length})))+' ERRORS '+JSON.stringify(errors));
   assert.deepEqual(errors,[],'Hero runtime must not throw.');
   await desktop.locator('#featured-residence[data-glass-mode=displacement]').waitFor({timeout:6000});
   const clip=await desktop.locator('#featured-residence').boundingBox();
@@ -32,7 +32,7 @@ try {
   assert.ok(comparison.centerChanged/Math.max(1,comparison.centerSamples)<0.04,'The center and foreground must remain clear.');
   await desktop.locator('feDisplacementMap').evaluate(node=>node.setAttribute('scale','28'));
   await desktop.screenshot({path:'test-results/hero-review/desktop.jpg',type:'jpeg',quality:78});
-  for(const [name,width,height] of [['mobile',390,844],['tablet',768,1024]]){
+  for(const [name,width,height] of [['desktop',1440,900],['laptop',1280,720],['mobile',390,844],['tablet',768,1024]]){
     const page=await browser.newPage({viewport:{width,height},isMobile:width<640,deviceScaleFactor:1,reducedMotion:'reduce'});
     await page.goto('http://127.0.0.1:4188/');
     await page.evaluate(()=>document.fonts.ready);
