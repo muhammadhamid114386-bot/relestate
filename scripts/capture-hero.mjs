@@ -62,5 +62,17 @@ try {
     return {nav:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},hit:hit?.outerHTML.slice(0,240),heroZ:getComputedStyle(document.querySelector('.hero-signature')).zIndex};
   })));
   logReview('mobile-content',await mobile.screenshot({path:'test-results/hero-review/mobile-content.jpg',type:'jpeg',quality:68}));
+  for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
+    const entrance=await browser.newPage({viewport:{width,height},isMobile:width<640,deviceScaleFactor:1,reducedMotion:'no-preference'});
+    await entrance.goto('http://127.0.0.1:4188/');
+    await entrance.evaluate(async()=>{
+      await document.fonts.ready;
+      document.querySelector('#brand-intro').getAnimations({subtree:true}).forEach(animation=>{animation.pause();animation.currentTime=2800;});
+    });
+    logReview('intro-'+name,await entrance.screenshot({path:'test-results/hero-review/intro-'+name+'.jpg',type:'jpeg',quality:76}));
+    await entrance.evaluate(()=>document.querySelector('#brand-intro').getAnimations({subtree:true}).forEach(animation=>{animation.currentTime=5350;}));
+    logReview('intro-opening-'+name,await entrance.screenshot({path:'test-results/hero-review/intro-opening-'+name+'.jpg',type:'jpeg',quality:72}));
+    await entrance.close();
+  }
 } finally { await browser?.close();server.kill(); }
 

@@ -125,23 +125,59 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   $('#hero-property-details').addEventListener('click', showFeatured);
 
   const intro = $('#brand-intro');
-  let played = false, introTimer;
-  try { played = sessionStorage.getItem('realnet-signature-intro') === 'played'; } catch { played = true; }
-  const dismissIntro = () => {
-    clearTimeout(introTimer);
-    intro.hidden = true;
+  const introStorageKey = 'realnet-door-intro-v1';
+  let played = false, introTimer, revealTimer, introActive = false;
+  let introSiblings = [], introFocus;
+  try { played = sessionStorage.getItem(introStorageKey) === 'played'; } catch { played = true; }
+  const revealHero = () => {
+    if (reduced.matches || hero.classList.contains('hero-has-motion')) return;
     hero.style.setProperty('--hero-delay', '100ms');
-  };
-  $('#skip-intro').addEventListener('click', dismissIntro);
-  if (!reduced.matches) {
     hero.classList.add('hero-has-motion');
-    if (!played) {
-      try { sessionStorage.setItem('realnet-signature-intro', 'played'); } catch {}
-      hero.style.setProperty('--hero-delay', '600ms');
-      intro.hidden = false;
-      introTimer = setTimeout(dismissIntro, 1400);
+    cancelAnimationFrame(lens.alignmentFrame);
+    lens.animateAlignment(1600);
+  };
+  const dismissIntro = (reveal = true) => {
+    clearTimeout(introTimer);
+    clearTimeout(revealTimer);
+    const returnFocus = intro.contains(document.activeElement);
+    intro.hidden = true;
+    intro.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('intro-active');
+    introSiblings.forEach(element => { element.inert = false; });
+    introSiblings = [];
+    if (introActive) {
+      introActive = false;
+      if (reveal) revealHero();
+      if (reveal && returnFocus) {
+        const destination = introFocus && introFocus !== document.body ? introFocus : header.querySelector('a');
+        destination?.focus({ preventScroll: true });
+      }
     }
+  };
+  $('#skip-intro').addEventListener('click', () => dismissIntro());
+  intro.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dismissIntro();
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      $('#skip-intro').focus({ preventScroll: true });
+    }
+  });
+  if (!reduced.matches) {
+    if (!played) {
+      try { sessionStorage.setItem(introStorageKey, 'played'); } catch {}
+      introActive = true;
+      introFocus = document.activeElement;
+      introSiblings = [...document.body.children].filter(element => element !== intro && !['SCRIPT', 'STYLE', 'SVG'].includes(element.tagName) && !element.inert);
+      introSiblings.forEach(element => { element.inert = true; });
+      document.documentElement.classList.add('intro-active');
+      intro.hidden = false;
+      intro.setAttribute('aria-hidden', 'false');
+      intro.focus({ preventScroll: true });
+      revealTimer = setTimeout(revealHero, 4700);
+      introTimer = setTimeout(dismissIntro, 6200);
+    } else revealHero();
   }
+  addEventListener('pagehide', () => dismissIntro(false));
   reduced.addEventListener('change', event => { if (event.matches) { dismissIntro(); hero.classList.remove('hero-has-motion'); } });
 }
 

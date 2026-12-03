@@ -81,14 +81,35 @@ test('featured concept details, saved shortcut and sticky navigation work', asyn
   await expect(page.locator('#empty-state')).toBeVisible();
 });
 
-test('intro leaves no blocking overlay and respects reduced motion',async({page})=>{
-  await page.goto('/');
-  await expect(page.locator('#brand-intro')).toBeHidden({timeout:3000});
+test('architectural intro holds, opens the doors and leaves no blocking overlay',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  const intro=page.locator('#brand-intro');
+  await expect(intro).toBeVisible();
+  await expect(intro).toHaveAttribute('aria-hidden','false');
+  await expect(page.locator('main')).toHaveAttribute('inert','');
+  await expect(page.locator('.intro-door')).toHaveCount(2);
+  const started=await page.evaluate(()=>performance.now());
+  await page.waitForTimeout(5050);
+  await expect(intro).toBeVisible();
+  await expect(intro).toBeHidden({timeout:3500});
+  expect(await page.evaluate(()=>performance.now())-started).toBeGreaterThan(5500);
+  await expect(page.locator('main')).not.toHaveAttribute('inert','');
+  await expect(page.locator('html')).not.toHaveClass(/intro-active/);
   await page.reload();
-  await expect(page.locator('#brand-intro')).toBeHidden();
+  await expect(intro).toBeHidden();
+  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v1'));
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#skip-intro')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(intro).toBeHidden();
+  await expect(page.locator('main')).not.toHaveAttribute('inert','');
+  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v1'));
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.reload();
-  await expect(page.locator('#brand-intro')).toBeHidden();
+  await expect(intro).toBeHidden();
   await expect(page.locator('#hero-title')).toBeVisible();
 });
 
