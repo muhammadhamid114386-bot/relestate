@@ -137,4 +137,5 @@ body.mobile-menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hero-signature *,.brand-intro,.brand-intro *{animation:none!important;transition:none!important}.hero-signature .hero-image,.hero-signature .hero-line,.hero-signature .hero-description,.hero-signature .hero-ctas,.hero-signature .residence-content{opacity:1;transform:none}.brand-intro{display:none!important}}
 .hero-signature .nav-saved,.hero-signature .menu-toggle{width:44px;min-height:44px}
 .residence-content>.hero-button{min-height:44px}
+@media(max-width:640px){.property-search{grid-template-columns:minmax(0,1fr);gap:14px}.search-field,.search-field:first-child,.search-field:nth-child(3){grid-column:1;padding:0 0 12px;border-bottom:1px solid #103d3026}.search-field:nth-child(3){border:0;padding-bottom:0}.search-field select,.search-field:first-child select{font-size:16px;min-height:36px}.property-search>.hero-button{grid-column:1}.search-label{font-size:11px}}
 

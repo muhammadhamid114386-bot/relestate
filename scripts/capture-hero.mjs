@@ -9,9 +9,13 @@ try {
   browser=await chromium.launch();
   await mkdir('test-results/hero-review',{recursive:true});
   const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
-  await desktop.goto('http://127.0.0.1:4188/');
+  const errors=[];desktop.on('pageerror',error=>errors.push(error.message));
+  await desktop.goto('http://127.0.0.1:4188/',{waitUntil:'domcontentloaded'});
   await desktop.evaluate(()=>document.fonts.ready);
-  await desktop.locator('#featured-residence[data-glass-mode=displacement]').waitFor();
+  await desktop.waitForTimeout(1200);
+  console.log('HERO_RENDER_STATE '+JSON.stringify(await desktop.evaluate(()=>({mode:document.querySelector('#featured-residence')?.dataset.glassMode,canvas:typeof CanvasRenderingContext2D,svg:typeof SVGFEDisplacementMapElement,thumbnails:document.querySelectorAll('.thumbnail').length})))+' ERRORS '+JSON.stringify(errors));
+  assert.deepEqual(errors,[],'Hero runtime must not throw.');
+  await desktop.locator('#featured-residence[data-glass-mode=displacement]').waitFor({timeout:6000});
   const clip=await desktop.locator('#featured-residence').boundingBox();
   const normal=await desktop.screenshot({type:'png'});
   await desktop.locator('feDisplacementMap').evaluate(node=>node.setAttribute('scale','0'));

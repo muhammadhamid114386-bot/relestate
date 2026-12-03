@@ -59,7 +59,7 @@ export class OpticalGlass {
     this.scrim = surface.querySelector('.optical-scrim');
     this.frame = 0;
     this.signature = '';
-    if (!window.SVGFEdisplacementMapElement && !window.SVGFEDisplacementMapElement) {
+    if (!window.SVGFEDisplacementMapElement) {
       this.fallback(); return;
     }
     try {
