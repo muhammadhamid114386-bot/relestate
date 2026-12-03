@@ -44,14 +44,14 @@ test('property search transfers every selected preference into an editable enqui
   await page.goto('/');
   await page.getByLabel('Search location',{exact:true}).selectOption('Overseas Block');
   await page.getByLabel('Search property size',{exact:true}).selectOption('10 Marla');
-  await page.getByLabel('Search budget',{exact:true}).selectOption('PKR 5-8 crore');
+  await page.getByLabel('Search budget',{exact:true}).selectOption('PKR 5–8 crore');
   await page.locator('#search-properties').click();
   await expect(page.locator('#search-summary')).toContainText('Overseas Block');
   await expect(page.locator('#search-summary')).toContainText('10 Marla');
   await page.locator('#search-enquire').click();
   await expect(page.locator('#enquiry-area')).toHaveValue('Overseas Block');
   await expect(page.locator('#enquiry-form select[name=size]')).toHaveValue('10 Marla');
-  await expect(page.locator('#enquiry-form select[name=budget]')).toHaveValue('PKR 5-8 crore');
+  await expect(page.locator('#enquiry-form select[name=budget]')).toHaveValue('PKR 5–8 crore');
   await page.keyboard.press('Escape');
   await expect(page.locator('#search-properties')).toBeFocused();
 });
@@ -172,3 +172,4 @@ test('scroll gently moves the scene, aligns the refractive card and keeps a blur
   await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
   expect(Math.abs((await sceneTop()) - still)).toBeLessThan(1);
 });
+
