@@ -129,9 +129,11 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   let introSiblings = [], introFocus;
   try { played = sessionStorage.getItem('realnet-signature-intro') === 'played'; } catch { played = true; }
   const revealHero = () => {
-    if (reduced.matches) return;
+    if (reduced.matches || hero.classList.contains('hero-has-motion')) return;
     hero.style.setProperty('--hero-delay', '100ms');
     hero.classList.add('hero-has-motion');
+    cancelAnimationFrame(lens.alignmentFrame);
+    lens.animateAlignment(1600);
   };
   const dismissIntro = () => {
     clearTimeout(introTimer);
