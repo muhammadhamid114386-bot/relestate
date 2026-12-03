@@ -28,7 +28,7 @@ Porcelain #F5F6F0, emerald #103D30 and lime #CCD9A5 continue the hero identity. 
 
 Most layouts are open editorial compositions. The concierge and cinematic gallery use enclosed emerald features; the seller panel provides the single concentrated lime section. Mobile content uses a deliberate single-column composition with readable controls, rather than miniature desktop cards.
 
-The homepage itself is generated as static HTML. Property records, shared card rendering, gallery media, matching logic, UI helpers, viewing, selling and enquiry behavior live in separate modules. Original hero styling and its optical component remain in place.
+The homepage itself is generated as static HTML. Property records, shared card rendering, gallery media, matching logic, UI helpers, viewing, selling and enquiry behavior live in separate modules. Original hero styling and its optical material remain in place. A necessary stability refinement aligns the duplicated glass backdrop with transforms, revealing it only after decoding; this prevents its initial positioning from being counted as a layout shift without changing the glass composition.
 
 ## Data and functionality
 

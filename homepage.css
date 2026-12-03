@@ -380,6 +380,7 @@ html{scroll-behavior:auto;scroll-padding-top:108px}
 .phase-two .feature-filter{align-self:start;padding-top:26px}
 .phase-two .feature-filter fieldset{position:static;min-width:0;width:100%;margin-top:12px;box-shadow:none;padding:15px}
 .phase-two .collection-filters{align-items:start}
+.collection-header nav>a,.collection-header nav>button{min-height:44px;display:inline-flex;align-items:center}
 .phase-home .hero-button,.collection-page .hero-button{font-size:14px}
 .phase-home .intro-copy,.phase-home .section-aside,.phase-home .editorial-row p,.phase-home .flagship-description,.phase-home .journey-steps p,.phase-home .trust-grid p,.phase-home .faq-answer>p,.phase-home .seller-panel>div:last-child>p{font-size:15px}
 .phase-home .quiet-list>li{font-size:14px}
