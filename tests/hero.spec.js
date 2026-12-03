@@ -98,7 +98,7 @@ test('architectural intro holds, opens the doors and leaves no blocking overlay'
   await expect(page.locator('html')).not.toHaveClass(/intro-active/);
   await page.reload();
   await expect(intro).toBeHidden();
-  await page.evaluate(()=>sessionStorage.removeItem('realnet-signature-intro'));
+  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v1'));
   await page.reload();
   await expect(intro).toBeVisible();
   await page.keyboard.press('Tab');
@@ -106,7 +106,7 @@ test('architectural intro holds, opens the doors and leaves no blocking overlay'
   await page.keyboard.press('Escape');
   await expect(intro).toBeHidden();
   await expect(page.locator('main')).not.toHaveAttribute('inert','');
-  await page.evaluate(()=>sessionStorage.removeItem('realnet-signature-intro'));
+  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v1'));
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.reload();
   await expect(intro).toBeHidden();

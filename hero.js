@@ -125,9 +125,10 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   $('#hero-property-details').addEventListener('click', showFeatured);
 
   const intro = $('#brand-intro');
+  const introStorageKey = 'realnet-door-intro-v1';
   let played = false, introTimer, revealTimer, introActive = false;
   let introSiblings = [], introFocus;
-  try { played = sessionStorage.getItem('realnet-signature-intro') === 'played'; } catch { played = true; }
+  try { played = sessionStorage.getItem(introStorageKey) === 'played'; } catch { played = true; }
   const revealHero = () => {
     if (reduced.matches || hero.classList.contains('hero-has-motion')) return;
     hero.style.setProperty('--hero-delay', '100ms');
@@ -135,7 +136,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
     cancelAnimationFrame(lens.alignmentFrame);
     lens.animateAlignment(1600);
   };
-  const dismissIntro = () => {
+  const dismissIntro = (reveal = true) => {
     clearTimeout(introTimer);
     clearTimeout(revealTimer);
     const returnFocus = intro.contains(document.activeElement);
@@ -146,14 +147,14 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
     introSiblings = [];
     if (introActive) {
       introActive = false;
-      revealHero();
-      if (returnFocus) {
+      if (reveal) revealHero();
+      if (reveal && returnFocus) {
         const destination = introFocus && introFocus !== document.body ? introFocus : header.querySelector('a');
         destination?.focus({ preventScroll: true });
       }
     }
   };
-  $('#skip-intro').addEventListener('click', dismissIntro);
+  $('#skip-intro').addEventListener('click', () => dismissIntro());
   intro.addEventListener('keydown', event => {
     if (event.key === 'Escape') dismissIntro();
     if (event.key === 'Tab') {
@@ -163,7 +164,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   });
   if (!reduced.matches) {
     if (!played) {
-      try { sessionStorage.setItem('realnet-signature-intro', 'played'); } catch {}
+      try { sessionStorage.setItem(introStorageKey, 'played'); } catch {}
       introActive = true;
       introFocus = document.activeElement;
       introSiblings = [...document.body.children].filter(element => element !== intro && !['SCRIPT', 'STYLE', 'SVG'].includes(element.tagName) && !element.inert);
@@ -176,7 +177,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
       introTimer = setTimeout(dismissIntro, 6200);
     } else revealHero();
   }
-  addEventListener('pagehide', dismissIntro);
+  addEventListener('pagehide', () => dismissIntro(false));
   reduced.addEventListener('change', event => { if (event.matches) { dismissIntro(); hero.classList.remove('hero-has-motion'); } });
 }
 
