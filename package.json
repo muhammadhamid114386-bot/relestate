@@ -1,0 +1,20 @@
+{
+  "name": "realnet-properties",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An architectural, responsive property website for Real Net Properties & Builders.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test tests/static.test.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm test && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
