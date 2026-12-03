@@ -53,5 +53,14 @@ try {
   await desktop.waitForTimeout(600);
   logReview('scroll',await desktop.screenshot({path:'test-results/hero-review/scroll.jpg',type:'jpeg',quality:68}));
   console.log('SCROLL_REVIEW_STATE '+JSON.stringify(await desktop.evaluate(()=>({parallax:document.querySelector('.hero-signature').style.getPropertyValue('--hero-parallax'),navbar:getComputedStyle(document.querySelector('.signature-navbar')).backdropFilter,classes:document.querySelector('.signature-navbar').className}))));
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await mobile.goto('http://127.0.0.1:4188/');
+  await mobile.evaluate(()=>scrollTo({top:document.querySelector('.hero-signature').offsetHeight+400,behavior:'instant'}));
+  await mobile.waitForTimeout(200);
+  console.log('MOBILE_NAV_STATE '+JSON.stringify(await mobile.evaluate(()=>{
+    const nav=document.querySelector('.signature-navbar'),rect=nav.getBoundingClientRect(),hit=document.elementFromPoint(rect.x+40,rect.y+rect.height/2);
+    return {nav:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},hit:hit?.outerHTML.slice(0,240),heroZ:getComputedStyle(document.querySelector('.hero-signature')).zIndex};
+  })));
+  logReview('mobile-content',await mobile.screenshot({path:'test-results/hero-review/mobile-content.jpg',type:'jpeg',quality:68}));
 } finally { await browser?.close();server.kill(); }
 

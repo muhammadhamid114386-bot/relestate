@@ -6,6 +6,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const compactScene = matchMedia('(max-width:640px)');
   const lens = new OpticalGlass($('#featured-residence'), hero, $('#hero-image'));
   const header = $('.signature-navbar');
   let scrollFrame = 0, currentDepth = 0, lastFrame = 0;
@@ -21,7 +22,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
     lastFrame = now;
     currentDepth += (target - currentDepth) * (1 - Math.exp(-elapsed / 75));
     if (reduced.matches || Math.abs(target - currentDepth) < .0005) currentDepth = target;
-    const travel = matchMedia('(max-width:640px)').matches ? 26 : 52;
+    const travel = compactScene.matches ? 26 : 52;
     hero.style.setProperty('--hero-parallax', (currentDepth * travel).toFixed(3) + 'px');
     hero.style.setProperty('--hero-depth', (1 + currentDepth * .018).toFixed(5));
     // Read the transformed image only after its position is updated, keeping the lens attached.
