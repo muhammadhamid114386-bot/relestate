@@ -30,7 +30,7 @@ Most layouts are open editorial compositions. The concierge and cinematic galler
 
 The shared property cards now use a matte mineral/ivory shell, inset architectural photography, a quiet sage outline, clear category/disclosure text, visible specification labels and larger numerals. Price typography separates the currency from the amount. Squared bookmark controls show a solid emerald saved state, and a labelled Details action replaces the anonymous circular arrow. Homepage and collection cards share this component and retain their existing save and preview behavior.
 
-The first-visit entrance is a 6.2-second architectural door sequence in emerald and ivory: a drawn portal, staggered wordmark reveal, a deliberate brand pause and two panels opening onto the hero. Hero motion begins with the door opening. Skip and Escape dismiss immediately; background interaction and scrolling are restored after every exit. It plays once per session and is bypassed for reduced motion or unavailable session storage.
+The first-visit entrance is a 6.7-second architectural sequence. A measured, centred R reveals from outline to fill, moves into the wordmark and is followed by seven individually masked glyphs. A short brand hold leads into softly weighted, slightly offset door panels and the hero reveal. The sequence waits briefly for local fonts before measuring the initial glyph, with a bounded fallback. Skip and Escape dismiss immediately; background interaction, focus and scrolling are restored on exit. It plays once per session and is bypassed for reduced motion or unavailable session storage.
 
 The homepage itself is generated as static HTML. Property records, shared card rendering, gallery media, matching logic, UI helpers, viewing, selling and enquiry behavior live in separate modules. Original hero styling and its optical material remain in place. A necessary stability refinement aligns the duplicated glass backdrop with transforms, revealing it only after decoding; this prevents its initial positioning from being counted as a layout shift without changing the glass composition.
 
@@ -116,3 +116,5 @@ Before an official business launch, confirm the specialist designation, office a
 The current work targets Chromium desktop and mobile emulation. Safari and Firefox are not claimed as tested. Native fallbacks remain available; browser-storage and image failures are handled.
 
 Design craft reference: Unslop by Damir Sokolovsky, https://heydamir.design/unslop, CC BY 4.0.
+
+Motion reference: Top Down Letters by framecn, retrieved from the 21st catalog (https://21st.dev/r/framecn/top-down-letters). The letter staggering is adapted to a custom CSS sequence; no React or animation package is added.
