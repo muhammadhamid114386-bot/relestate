@@ -89,8 +89,16 @@ test('architectural intro holds, opens the doors and leaves no blocking overlay'
   await expect(intro).toHaveAttribute('aria-hidden','false');
   await expect(page.locator('main')).toHaveAttribute('inert','');
   await expect(page.locator('.intro-door')).toHaveCount(2);
+  await expect(intro).toHaveClass(/intro-running/);
   const started=await page.evaluate(()=>performance.now());
-  await page.waitForTimeout(5050);
+  await page.waitForTimeout(650);
+  const firstStage=await intro.evaluate(element=>({initial:Number(getComputedStyle(element.querySelector('.intro-initial')).opacity),others:[...element.querySelectorAll('.intro-letter:not(.intro-initial)')].map(letter=>Number(getComputedStyle(letter).opacity))}));
+  expect(firstStage.initial).toBeGreaterThan(.5);
+  expect(firstStage.others.every(opacity=>opacity===0)).toBe(true);
+  await page.waitForTimeout(2750);
+  const settled=await intro.locator('.intro-letter').evaluateAll(letters=>letters.length===8&&letters.every(letter=>Number(getComputedStyle(letter).opacity)===1));
+  expect(settled).toBe(true);
+  await page.waitForTimeout(1650);
   await expect(intro).toBeVisible();
   await expect(intro).toBeHidden({timeout:3500});
   expect(await page.evaluate(()=>performance.now())-started).toBeGreaterThan(5500);
@@ -98,7 +106,7 @@ test('architectural intro holds, opens the doors and leaves no blocking overlay'
   await expect(page.locator('html')).not.toHaveClass(/intro-active/);
   await page.reload();
   await expect(intro).toBeHidden();
-  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v1'));
+  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v2'));
   await page.reload();
   await expect(intro).toBeVisible();
   await page.keyboard.press('Tab');
@@ -106,7 +114,7 @@ test('architectural intro holds, opens the doors and leaves no blocking overlay'
   await page.keyboard.press('Escape');
   await expect(intro).toBeHidden();
   await expect(page.locator('main')).not.toHaveAttribute('inert','');
-  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v1'));
+  await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v2'));
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.reload();
   await expect(intro).toBeHidden();
