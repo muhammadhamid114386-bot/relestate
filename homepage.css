@@ -3,6 +3,8 @@ html{scroll-behavior:auto;scroll-padding-top:108px}
 .phase-two [id]{scroll-margin-top:108px}
 .phase-two button,.phase-two a,.phase-two input,.phase-two select,.phase-two textarea{-webkit-tap-highlight-color:transparent}
 .phase-two :focus-visible{outline:2px solid #40683f;outline-offset:5px}
+.phase-two .signature-navbar>.wordmark:focus-visible{outline:none}
+.phase-two .signature-navbar>.wordmark:focus-visible>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .phase-two .icon{flex-shrink:0}
 .phase-home{background:#f5f6f0}
 .frame{width:calc(100% - 112px);max-width:1320px;margin-inline:auto}

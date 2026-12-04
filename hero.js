@@ -139,7 +139,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   const dismissIntro = (reveal = true) => {
     clearTimeout(introTimer);
     clearTimeout(revealTimer);
-    const returnFocus = intro.contains(document.activeElement);
+    const returnFocus = intro.contains(document.activeElement) && document.activeElement !== intro;
     intro.hidden = true;
     intro.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('intro-active');
