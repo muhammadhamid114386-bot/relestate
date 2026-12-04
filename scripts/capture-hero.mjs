@@ -64,19 +64,20 @@ try {
   logReview('mobile-content',await mobile.screenshot({path:'test-results/hero-review/mobile-content.jpg',type:'jpeg',quality:68}));
   for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
     const entrance=await browser.newPage({viewport:{width,height},isMobile:width<640,deviceScaleFactor:1,reducedMotion:'no-preference'});
-    await entrance.goto('http://127.0.0.1:4188/');
-    await entrance.evaluate(async()=>{
-      await document.fonts.ready;
-    });
+    const reviewClock = new Date();
+    await entrance.clock.install({time:reviewClock});
+    await entrance.clock.pauseAt(new Date(reviewClock.getTime()+1000));
+    await entrance.goto('http://127.0.0.1:4188/',{waitUntil:'domcontentloaded'});
     await entrance.waitForFunction(()=>document.querySelector('#brand-intro').classList.contains('intro-running'));
     const stage=async time=>entrance.evaluate(time=>document.querySelector('#brand-intro').getAnimations({subtree:true}).forEach(animation=>{animation.pause();animation.currentTime=time;}),time);
-    await stage(750);
+    await stage(330);
+    await entrance.evaluate(()=>document.fonts.ready);
     logReview('intro-initial-'+name,await entrance.screenshot({path:'test-results/hero-review/intro-initial-'+name+'.jpg',type:'jpeg',quality:76}));
-    await stage(2100);
+    await stage(720);
     logReview('intro-letters-'+name,await entrance.screenshot({path:'test-results/hero-review/intro-letters-'+name+'.jpg',type:'jpeg',quality:76}));
-    await stage(3400);
+    await stage(1350);
     logReview('intro-'+name,await entrance.screenshot({path:'test-results/hero-review/intro-'+name+'.jpg',type:'jpeg',quality:76}));
-    await stage(5550);
+    await stage(2090);
     logReview('intro-opening-'+name,await entrance.screenshot({path:'test-results/hero-review/intro-opening-'+name+'.jpg',type:'jpeg',quality:72}));
     await entrance.close();
   }

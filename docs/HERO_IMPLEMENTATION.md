@@ -38,7 +38,7 @@ At the user's request, the navbar uses 16px backdrop blur with mild saturation a
 
 ## Interactions and motion
 
-- Intro plays once per session, takes at most 1.4 seconds, has a skip control, and is omitted for reduced motion or unavailable storage.
+- Intro plays once per session, dissolves into the homepage in about 2.4 seconds, has a skip control, and is omitted for reduced motion or unavailable storage.
 - Headline lines rise 18px over 600ms with a small stagger. Background scale settles from 1.035 over 1.4 seconds.
 - Properties and Locations open on fine-pointer hover as well as native click/keyboard activation. A 180ms leave delay and an invisible bridge keep the panels reachable; Escape, selection and outside click close them. Hover never intercepts touch activation. The phone menu manages focus and restores body scrolling.
 - Native page scrolling drives a gently damped background translation, limited to 52px on desktop and 26px on phones, plus at most 1.8% depth scale. An overscanned scene keeps the edges covered. The foreground stays steady, the optical reproduction follows the scene, and the rendering loop stops after settling or when the hero leaves the viewport. Reduced motion disables the scene movement immediately.

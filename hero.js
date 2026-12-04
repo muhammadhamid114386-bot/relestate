@@ -126,7 +126,7 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
 
   const intro = $('#brand-intro');
   const introStorageKey = 'realnet-door-intro-v2';
-  let played = false, introTimer, revealTimer, readyTimer, introActive = false;
+  let played = false, introTimer, introActive = false;
   let introSiblings = [], introFocus;
   try { played = sessionStorage.getItem(introStorageKey) === 'played'; } catch { played = true; }
   const revealHero = () => {
@@ -138,8 +138,6 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
   };
   const dismissIntro = (reveal = true) => {
     clearTimeout(introTimer);
-    clearTimeout(revealTimer);
-    clearTimeout(readyTimer);
     const returnFocus = intro.contains(document.activeElement) && document.activeElement !== intro;
     intro.hidden = true;
     intro.setAttribute('aria-hidden', 'true');
@@ -155,6 +153,12 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
       }
     }
   };
+  intro.addEventListener('animationstart', event => {
+    if (event.target === intro && event.animationName === 'intro-dissolve' && introActive) revealHero();
+  });
+  intro.addEventListener('animationend', event => {
+    if (event.target === intro && event.animationName === 'intro-dissolve' && introActive) dismissIntro();
+  });
   $('#skip-intro').addEventListener('click', () => dismissIntro());
   intro.addEventListener('keydown', event => {
     if (event.key === 'Escape') dismissIntro();
@@ -174,22 +178,9 @@ export function initHero({ openDialog, openEnquiry, closeMenu, notify, openSaved
       intro.hidden = false;
       intro.setAttribute('aria-hidden', 'false');
       intro.focus({ preventScroll: true });
-      // Measure the real glyph before the shared sequence starts, avoiding a font-swap jump.
-      const startEntrance = () => {
-        clearTimeout(readyTimer);
-        if (!introActive) return;
-        const logo = intro.querySelector('.intro-logo').getBoundingClientRect();
-        const initial = intro.querySelector('.intro-initial-slot').getBoundingClientRect();
-        intro.style.setProperty('--intro-initial-shift', (logo.left + logo.width / 2 - initial.left - initial.width / 2).toFixed(2) + 'px');
-        intro.style.setProperty('--intro-initial-rise', (innerHeight / 2 - initial.top - initial.height / 2).toFixed(2) + 'px');
-        intro.classList.add('intro-running');
-        revealTimer = setTimeout(revealHero, 4900);
-        introTimer = setTimeout(dismissIntro, 6700);
-      };
-      Promise.race([
-        document.fonts.ready,
-        new Promise(resolve => { readyTimer = setTimeout(resolve, 500); })
-      ]).then(startEntrance);
+      intro.classList.add('intro-running');
+      // Release the page even when a browser extension disables CSS animations.
+      introTimer = setTimeout(dismissIntro, 3000);
     } else revealHero();
   }
   addEventListener('pagehide', () => dismissIntro(false));

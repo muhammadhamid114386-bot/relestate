@@ -81,33 +81,43 @@ test('featured concept details, saved shortcut and sticky navigation work', asyn
   await expect(page.locator('#empty-state')).toBeVisible();
 });
 
-test('architectural intro holds, opens the doors and leaves no blocking overlay',async({page})=>{
+test('first-visit wordmark unfolds in the centre and releases the page',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/',{waitUntil:'domcontentloaded'});
   const intro=page.locator('#brand-intro');
   await expect(intro).toBeVisible();
   await expect(intro).toHaveAttribute('aria-hidden','false');
   await expect(page.locator('main')).toHaveAttribute('inert','');
-  await expect(page.locator('.intro-door')).toHaveCount(2);
+  await expect(intro.locator('.intro-portal, .intro-door')).toHaveCount(0);
   await expect(intro).toHaveClass(/intro-running/);
-  const started=await page.evaluate(()=>performance.now());
-  await page.waitForTimeout(650);
-  const firstStage=await intro.evaluate(element=>({initial:Number(getComputedStyle(element.querySelector('.intro-initial')).opacity),others:[...element.querySelectorAll('.intro-letter:not(.intro-initial)')].map(letter=>Number(getComputedStyle(letter).opacity))}));
-  expect(firstStage.initial).toBeGreaterThan(.5);
-  expect(firstStage.others.every(opacity=>opacity===0)).toBe(true);
-  await page.waitForTimeout(2750);
-  const settled=await intro.locator('.intro-letter').evaluateAll(letters=>letters.length===8&&letters.every(letter=>Number(getComputedStyle(letter).opacity)===1));
-  expect(settled).toBe(true);
-  await page.waitForTimeout(1650);
-  await expect(intro).toBeVisible();
-  await expect(intro).toBeHidden({timeout:3500});
-  expect(await page.evaluate(()=>performance.now())-started).toBeGreaterThan(5500);
+  const stages = await intro.evaluate(element => {
+    const animations = element.getAnimations({subtree:true});
+    const rest = element.querySelector('.intro-name-rest');
+    const centerOffset = selector => {
+      const box = element.querySelector(selector).getBoundingClientRect();
+      return Math.abs(box.left + box.width / 2 - element.clientWidth / 2);
+    };
+    animations.forEach(animation => { animation.pause(); animation.currentTime = 330; });
+    const initialOffset = centerOffset('.intro-initial');
+    const restAtStart = getComputedStyle(rest).opacity;
+    animations.forEach(animation => { animation.currentTime = 1300; });
+    const settledOffset = centerOffset('.intro-logo');
+    const restAtHold = getComputedStyle(rest).opacity;
+    animations.forEach(animation => animation.play());
+    return {initialOffset, restAtStart, settledOffset, restAtHold};
+  });
+  expect(stages.initialOffset).toBeLessThan(2);
+  expect(stages.restAtStart).toBe('0');
+  expect(stages.settledOffset).toBeLessThan(2);
+  expect(stages.restAtHold).toBe('1');
+  await expect(intro).toBeHidden({timeout:2200});
+  await expect(page.locator('.hero-signature')).toHaveClass(/hero-has-motion/);
   await expect(page.locator('main')).not.toHaveAttribute('inert','');
   await expect(page.locator('html')).not.toHaveClass(/intro-active/);
   await page.reload();
   await expect(intro).toBeHidden();
   await page.evaluate(()=>sessionStorage.removeItem('realnet-door-intro-v2'));
-  await page.reload();
+  await page.reload({waitUntil:'domcontentloaded'});
   await expect(intro).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(page.locator('#skip-intro')).toBeFocused();
