@@ -204,3 +204,41 @@ test('reduced motion disables card travel and filtered cards do not replay entra
   await expect(inserted).toHaveCount(3);
   expect(await inserted.evaluateAll(cards=>cards.every(card=>!card.classList.contains('motion-ready')&&getComputedStyle(card).opacity==='1'))).toBe(true);
 });
+
+test('homepage phones show a compact two-by-two collection with working featured-property controls',async({page},testInfo)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+  for(const width of testInfo.project.name==='desktop'?[320,360,375,390,430,540,640,641,768,1440]:[390]){
+    await page.setViewportSize({width,height:1000});
+    const result=await page.locator('.secondary-properties').evaluate(grid=>{
+      const rect=node=>node.getBoundingClientRect();
+      const cards=[...grid.querySelectorAll('[data-property-card]')].filter(card=>getComputedStyle(card).display!=='none');
+      const rows=cards.map(card=>rect(card).top);
+      return {
+        count:cards.length,
+        columns:rows.filter(top=>Math.abs(top-rows[0])<1).length,
+        overflow:document.documentElement.scrollWidth>innerWidth,
+        flagship:getComputedStyle(document.querySelector('#featured-properties .flagship')).display!=='none',
+        maxHeight:Math.max(...cards.map(card=>rect(card).height)),
+        valid:cards.every(card=>rect(card).right<=innerWidth+1&&
+          [...card.querySelectorAll('.property-copy *')].every(node=>rect(node).right<=rect(card).right+1)&&
+          [...card.querySelectorAll('dt,dd')].every(node=>node.scrollWidth<=node.clientWidth+1)&&
+          [...card.querySelectorAll('.property-save,.property-photo-count,.property-actions a')].every(node=>rect(node).width>=(innerWidth<=640?44:34)&&rect(node).height>=(innerWidth<=640?44:34)))
+      };
+    });
+    expect(result.count,`${width}px visible cards`).toBe(width<=640?4:3);
+    expect(result.columns,`${width}px columns`).toBe(width>1100?3:2);
+    expect(result.overflow).toBe(false);expect(result.valid,`${width}px readable contents and controls`).toBe(true);
+    expect(result.flagship).toBe(width>640);
+    if(width<=430)expect(result.maxHeight).toBeLessThan(470);
+  }
+  await page.setViewportSize({width:390,height:1000});
+  const featured=page.locator('.secondary-properties [data-home-featured]');
+  await featured.locator('[data-save]').click();await expect(featured.locator('[data-save]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.flagship [data-save]')).toHaveAttribute('aria-pressed','true');
+  await featured.locator('.property-view').click();await expect(page.locator('#detail-title')).toHaveText('The Amber House');
+  await page.keyboard.press('Escape');await expect(featured.locator('.property-view')).toBeFocused();
+  await featured.locator('[data-property-gallery]').click();await expect(page.locator('#gallery-count')).toContainText('01 / 03');
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({width:1440,height:1000});await expect(page.locator('#featured-properties .flagship')).toBeVisible();
+  await expect(featured).toBeHidden();
+});

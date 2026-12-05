@@ -4,7 +4,7 @@ test('complete homepage has every requested section, readable controls and no ru
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');await expect(page.locator('#brand-intro')).toBeHidden();
   for(const id of ['our-approach','featured-properties','lifestyle','property-concierge','locations','architecture','about','buying-process','property-films','overseas-buyers','sell-property','trust','faq','consultation','contact'])await expect(page.locator('#'+id)).toBeAttached();
-  await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('#featured-properties [data-property-card]')).toHaveCount(3);
+  await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('#featured-properties [data-property-card]:visible')).toHaveCount((page.viewportSize()?.width||1440)<=640?4:3);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
