@@ -1,6 +1,6 @@
 # Phase two asset inventory
 
-All new photography is stock architectural reference material. None is represented as an actual photograph of a named Real Net property, neighbourhood or customer.
+All new photography is stock architectural reference material. None is represented as an actual photograph of a named Demo Net property, neighbourhood or customer.
 
 | Key | Source | Use | Status |
 | --- | --- | --- | --- |

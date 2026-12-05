@@ -28,7 +28,7 @@ export function conciergeSection() {
             <button type="submit" id="wizard-next" class="concierge-continue"><span>Continue</span>${right}</button>
           </div>
         </form>
-        <noscript><p>Enable JavaScript to use property matching, or call <a href="tel:+923314115172">+92 331 4115172</a>.</p></noscript>
+        <noscript><p>Enable JavaScript to explore property matching. This is a demo; contact actions are inactive.</p></noscript>
       </div>
     </div>
   </section>`;

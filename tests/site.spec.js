@@ -113,12 +113,16 @@ test('seller flow previews actual supplied details locally and can be revised',a
   await page.locator('#seller-edit').click();await expect(form.getByLabel('Expected asking price',{exact:true})).toHaveValue('PKR 3.5 crore');
 });
 
-test('enquiry requires consent and builds a correctly encoded user-initiated WhatsApp link',async({page})=>{
+test('enquiry requires demo consent and creates a local preview with external contact disabled',async({page})=>{
   await page.goto('/');await page.locator('#about [data-enquire]').click();
   await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Hamid & Zoë');await page.getByLabel('Anything else on your mind?').fill('A quiet street & a garden.');
   await page.getByRole('button',{name:'Prepare my enquiry',exact:true}).click();await expect(page.locator('#enquiry-result')).toBeHidden();
   await page.locator('#enquiry-form input[type=checkbox]').check();await page.getByRole('button',{name:'Prepare my enquiry',exact:true}).click();
-  const url=new URL(await page.locator('#whatsapp-send').getAttribute('href'));expect(url.hostname).toBe('wa.me');expect(url.pathname).toBe('/923314115172');expect(url.searchParams.get('text')).toContain('Hamid & Zoë');
+  await expect(page.locator('#enquiry-preview')).toContainText('Hamid & Zoë');
+  await expect(page.locator('#enquiry-preview')).toContainText('no enquiry is sent');
+  await expect(page.locator('#demo-contact-action')).toBeDisabled();
+  await expect(page.locator('#copy-enquiry')).toBeEnabled();
+  await expect(page.locator('#enquiry-result a[href]')).toHaveCount(0);
 });
 
 test('FAQ has consistent disclosure and privacy explains the concept data handling',async({page})=>{

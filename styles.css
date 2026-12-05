@@ -450,3 +450,8 @@ dialog::backdrop{background:#17231ad6}
   .plan-tab{font-size:9px}
   .hero-description{font-size:12px}
 }
+
+/* Contact destinations are intentionally absent in the shareable demo. */
+a[data-demo-link],a[data-demo-link]:hover { cursor: default; }
+a[data-demo-link] .icon { transform: none !important; }
+#demo-contact-action:disabled { cursor: default; opacity: .55; }

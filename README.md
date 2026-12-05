@@ -1,6 +1,8 @@
-# Real Net Properties & Builders
+# Demo Net Properties & Builders
 
 An independent real-estate website concept with a full-screen optical-glass hero, a light architectural editorial homepage, and a working demonstration property collection. All six property records and prices are fictional and clearly disclosed.
+
+This is a shareable presentation demo. Demo Net, Ayaan Noor, the phone number, hello@example.com and the office address are fictional placeholders. Telephone, email, WhatsApp, social, directions and designer-credit links have no destination, including without JavaScript. Enquiry forms only preview or copy text locally; nothing is sent. Property browsing, filters, galleries and saved properties remain interactive.
 
 ## Run locally
 
@@ -46,4 +48,4 @@ The quality workflow checks shared data, filters, saved state, enquiry previews,
 
 See [Phase two implementation](docs/PHASE_TWO_HANDOFF.md), [stock asset inventory](docs/PHASE_TWO_ASSETS.md) and [hero implementation](docs/HERO_IMPLEMENTATION.md).
 
-This is not an official Real Net website. Local previews do not submit listings or confirm appointments. Contact messages leave the browser only if a visitor explicitly continues in WhatsApp and sends them. The concept uses noindex, nofollow; actual inventory, business details, approved media and production integrations require business confirmation before an official launch.
+Local previews do not submit listings, confirm appointments or open external contact services. The concept uses noindex, nofollow. Real business details and approved integrations would need to be supplied for a production version.

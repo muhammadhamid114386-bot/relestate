@@ -1,4 +1,4 @@
-# Real Net — Phase two
+# Demo Net — Phase two
 
 The supplied Phase Two brief is implemented below the existing full-screen hero. The earlier explicit request for navbar blur remains in effect; no new blurred surfaces are introduced beneath the hero.
 
@@ -10,7 +10,7 @@ The supplied Phase Two brief is implemented below the existing full-screen hero.
 4. Emerald Property Match Concierge with eight revisable steps.
 5. Three text-led neighbourhood cards.
 6. Architectural interior gallery with different image proportions.
-7. Abdul Basit introduction with a clearly identified stock architectural reference.
+7. Ayaan Noor introduction with a clearly identified stock architectural reference.
 8. Four-step proposed buying journey.
 9. Emerald “Step inside” gallery and the published Instagram link.
 10. Overseas-buyer information with virtual viewing preselected.
@@ -30,7 +30,7 @@ Most layouts are open editorial compositions. The concierge and cinematic galler
 
 The shared property cards now use a matte mineral/ivory shell, inset architectural photography, a quiet sage outline, clear category/disclosure text, visible specification labels and larger numerals. Price typography separates the currency from the amount. Squared bookmark controls show a solid emerald saved state, and a labelled Details action replaces the anonymous circular arrow. Homepage and collection cards share this component and retain their existing save and preview behavior.
 
-The first-visit entrance lasts about 2.4 seconds. A centred R settles into the Real Net wordmark on a matte green field. The name holds briefly before the introduction dissolves into the hero. Skip and Escape dismiss it immediately. The entrance plays once per session and is bypassed for reduced motion or unavailable session storage.
+The first-visit entrance lasts about 2.4 seconds. A centred D settles into the Demo Net wordmark on a matte green field. The name holds briefly before the introduction dissolves into the hero. Skip and Escape dismiss it immediately. The entrance plays once per session and is bypassed for reduced motion or unavailable session storage.
 
 The homepage itself is generated as static HTML. Property records, shared card rendering, gallery media, matching logic, UI helpers, viewing, selling and enquiry behavior live in separate modules. Original hero styling and its optical material remain in place. A necessary stability refinement aligns the duplicated glass backdrop with transforms, revealing it only after decoding; this prevents its initial positioning from being counted as a layout shift without changing the glass composition.
 
@@ -44,7 +44,7 @@ The concierge uses the same deterministic matcher. It explains zero matches and 
 
 Saved IDs persist in localStorage on this browser. Prior inspiration IDs migrate to corresponding demonstration records where possible. Storage failure falls back to a visit-only shortlist; no account or cross-device sync is implied.
 
-Viewing uses one shared native dialog, including selected property, location, date, time and virtual/in-person choice. Past dates fail native validation. Requests produce local previews and can transfer into the existing consent-based WhatsApp preparation flow.
+Viewing uses one shared native dialog, including selected property, location, date, time and virtual/in-person choice. Past dates fail native validation. Requests produce local previews and can transfer into the local enquiry preview. External contact actions are disabled.
 
 Seller enquiries collect property details and asking-price text, then provide editable local previews and copying. No upload, CRM write, appointment confirmation or listing submission is performed.
 

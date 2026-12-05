@@ -1,4 +1,13 @@
-export const WHATSAPP_NUMBER = '923314115172';
+export const demoProfile = Object.freeze({
+  brand: 'Demo Net',
+  company: 'Demo Net Properties & Builders',
+  specialist: 'Ayaan Noor',
+  role: 'Demo Property Specialist',
+  phone: '+1 (202) 555-0147',
+  email: 'hello@example.com',
+  office: 'Suite 00, Example House, Sample Avenue, Demo City.',
+  designer: 'Demo Studio'
+});
 
 const intentLabels = {
   buy: 'Buy a home',
@@ -13,7 +22,7 @@ export function createEnquiryMessage(details) {
   if (!name) throw new Error('Please enter your name.');
   const intent = Object.hasOwn(intentLabels, details.intent) ? details.intent : 'explore';
   const lines = [
-    'Hello Real Net Properties!',
+    'Demo enquiry preview — ' + demoProfile.company,
     '',
     "I'm " + name + ". I'd like to discuss my next move.",
     '',
@@ -25,11 +34,6 @@ export function createEnquiryMessage(details) {
   ];
   if (clean(details.phone)) lines.push('Contact phone: ' + clean(details.phone, '', 40));
   if (clean(details.notes)) lines.push('', 'Additional details: ' + clean(details.notes));
-  lines.push('', intent === 'sell' ? 'Please let me know a suitable next step. Thank you!' : 'Please share suitable current options and the next steps. Thank you!');
+  lines.push('', 'Demo only. This message stays in your browser; no enquiry is sent.');
   return lines.join('\n');
 }
-
-export function createWhatsAppUrl(message) {
-  return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
-}
-

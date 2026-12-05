@@ -1,4 +1,4 @@
-# Real Net signature hero
+# Demo Net signature hero
 
 The hero follows the supplied architectural reference and development brief. The last in-chat request takes precedence over the earlier brief's inset frame: the desktop hero fills the available viewport edge to edge, without an outer margin or rounded outer boundary. Phone content grows vertically so controls remain readable.
 
@@ -43,7 +43,7 @@ At the user's request, the navbar uses 16px backdrop blur with mild saturation a
 - Properties and Locations open on fine-pointer hover as well as native click/keyboard activation. A 180ms leave delay and an invisible bridge keep the panels reachable; Escape, selection and outside click close them. Hover never intercepts touch activation. The phone menu manages focus and restores body scrolling.
 - Native page scrolling drives a gently damped background translation, limited to 52px on desktop and 26px on phones, plus at most 1.8% depth scale. An overscanned scene keeps the edges covered. The foreground stays steady, the optical reproduction follows the scene, and the rendering loop stops after settling or when the hero leaves the viewport. Reduced motion disables the scene movement immediately.
 - Search previews actual selected location, size and budget; it transfers them into the existing editable enquiry. It does not fabricate listing results.
-- Viewing requests create an editable preview before the visitor chooses WhatsApp. No appointment is automatically confirmed and no message is automatically sent.
+- Viewing requests create an editable preview as a local demo preview; WhatsApp is disabled. No appointment is confirmed and no message can be sent from this demo.
 - Featured card details are explicitly fictional demonstration content: The Amber House, Overseas Block, 10 Marla, five beds and six baths. They are not verified inventory.
 - Bookmark navigation uses the existing saved-inspiration collection.
 

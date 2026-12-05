@@ -55,7 +55,7 @@ export function collectionUrl(criteria={}) {
 }
 export function matchMessage(values) {
   const budget=budgets.find(([id])=>id===values.budget)?.[1]||'Prefer to discuss';
-  return ["Hello Real Net Properties,",'',"I'm exploring a property with the following preferences:",'',
+  return ["Hello Demo Net Properties,",'',"I'm exploring a property with the following preferences:",'',
     'Property type: '+(propertyTypes[values.type]||'Not sure yet'),'Location: '+(values.location||'Flexible location'),'Budget: '+budget,'Size: '+(values.size||'Flexible'),
     'Bedrooms: '+(values.bedrooms||'Flexible'),'Additional preferences: '+(values.features?.join(', ')||'Open to suggestions'),'',
     'I have explored the illustrative website collection. Please share suitable current property options and confirm actual details.','Thank you.'].join('\n');

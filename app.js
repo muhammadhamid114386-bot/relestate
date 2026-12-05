@@ -1,8 +1,8 @@
 import { initHero } from './hero.js';
-import { createEnquiryMessage,createWhatsAppUrl } from './data.js';
+import { createEnquiryMessage } from './data.js';
 import { media,imageUrl } from './media.js';
 import { icon } from './property-card.js';
-import { $,$$,openDialog,notify,initDialogs,initMotion } from './ui.js';
+import { $,$$,openDialog,notify,initDialogs,initMotion,copyText } from './ui.js';
 import { initProperties } from './property-ui.js';
 import { initConcierge } from './concierge.js';
 import { initGallery } from './gallery.js';
@@ -45,9 +45,10 @@ $$('[data-enquire]').forEach(button=>button.addEventListener('click',()=>openEnq
 $('#enquiry-form').addEventListener('submit',event=>{
   event.preventDefault();if(!event.currentTarget.reportValidity())return;
   const values=Object.fromEntries(new FormData(event.currentTarget)),message=createEnquiryMessage(values);
-  $('#enquiry-preview').textContent=message;$('#whatsapp-send').href=createWhatsAppUrl(message);
-  event.currentTarget.hidden=true;$('#enquiry-result').hidden=false;$('#enquiry-dialog').scrollTop=0;$('#whatsapp-send').focus();
+  $('#enquiry-preview').textContent=message;
+  event.currentTarget.hidden=true;$('#enquiry-result').hidden=false;$('#enquiry-dialog').scrollTop=0;$('#copy-enquiry').focus();
 });
+$('#copy-enquiry').addEventListener('click',()=>copyText($('#enquiry-preview').textContent));
 $('#edit-enquiry').addEventListener('click',()=>{$('#enquiry-result').hidden=true;$('#enquiry-form').hidden=false;$('#enquiry-form input[name=name]').focus();});
 const openGallery=initGallery();
 const openViewing=initViewing({openEnquiry,closeMenu});
@@ -78,20 +79,20 @@ function openInformation(key) {
   const container=$('#info-content');container.replaceChildren();
   $('#info-title').textContent=key==='privacy'?'Your details, in your hands.':'Architecture, with context.';
   const paragraphs=key==='privacy'?[
-    'This website concept does not send enquiry forms to a server or store your personal enquiry details. Your message is prepared in your browser. It is shared only if you choose to continue in WhatsApp and send it.',
+    'This website concept does not send enquiry forms to a server or store your personal enquiry details. Enquiries are local demo previews. Contact, social and directions links are disabled, and no messages are sent.',
     'Your shortlist stores property IDs on this browser. There is no account, cross-device sync or personal-data storage. Remove saved properties or clear browser storage to reset it.',
-    'Stock photographs load from Unsplash. That service receives standard browser requests, including your IP address. The two typefaces and the hero illustrations are hosted with this website. WhatsApp has its own privacy terms.',
+    'The brand, specialist, telephone, email and office address are fictional placeholders. Stock photographs load from Unsplash; that service receives standard browser image requests. Fonts and supplied illustrations are hosted with this website.',
     'The site is an independent design concept. All six property records, locations assigned to them, specifications and prices are illustrative, not confirmed inventory.'
   ]:[
-    'The hero and Amber House use architectural illustrations supplied for this design concept. The remaining residential and interior photographs are free Unsplash stock references. No image represents a confirmed Real Net listing or an authenticated photograph of a named neighbourhood.',
-    'No portrait of Abdul Basit or authorized playable property film was supplied. The profile therefore uses an architectural reference, and Step inside opens a stock image gallery. The published Instagram profile is linked separately.',
+    'The hero and Amber House use architectural illustrations supplied for this design concept. The remaining residential and interior photographs are free Unsplash stock references. No image represents a confirmed Demo Net listing or an authenticated photograph of a named neighbourhood.',
+    'The specialist is a fictional demo character. The profile uses an architectural reference, and Step inside opens a stock image gallery. Social profile labels are inactive placeholders.',
     'Stock images are used under the Unsplash free licence. Natural image colours are retained.'
   ];
   for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;container.append(p);}
   if(key==='credits'){
     const list=document.createElement('ul');
-    for(const [name,asset] of Object.entries(media))if(asset.id){const li=document.createElement('li'),a=document.createElement('a');a.href='https://images.unsplash.com/'+asset.id;a.textContent=name+' / '+asset.id;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);}container.append(list);
-    const p=document.createElement('p'),a=document.createElement('a');a.href='https://unsplash.com/license';a.textContent='Unsplash licence';a.target='_blank';a.rel='noopener noreferrer';p.append(a);container.append(p);
+    for(const [name,asset] of Object.entries(media))if(asset.id){const li=document.createElement('li');li.textContent=name+' / Unsplash / '+asset.id;list.append(li);}container.append(list);
+    const p=document.createElement('p');p.textContent='Unsplash free stock licence. Image credits are informational in this demo.';container.append(p);
   }
   openDialog($('#info-dialog'));
 }

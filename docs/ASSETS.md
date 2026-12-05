@@ -1,6 +1,6 @@
 # Stock photograph manifest
 
-The supplied hero illustrations and stock photographs are illustrative architecture and interiors, not active Real Net property listings. The page, detail viewer, FAQ, footer photo credits, and README communicate that distinction. No generated images or unrelated stock portraits impersonate a member of the business.
+The supplied hero illustrations and stock photographs are illustrative architecture and interiors, not active Demo Net property listings. The page, detail viewer, FAQ, footer photo credits, and README communicate that distinction. No generated images or unrelated stock portraits impersonate a member of the business.
 
 ## Hero and featured concept
 
@@ -23,17 +23,18 @@ Images are requested from their stock CDN with width, quality, and format transf
 
 ## Content provenance and launch handoff
 
-Business information is taken from the supplied business research handoff dated December 3, 2026:
+The shareable version uses fictional presentation details:
 
-- Real Net Properties & Builders
-- Public representative: Abdul Basit, property specialist
-- Public phone and WhatsApp: +92 331 4115172
-- Office 3, Lower Ground, Rahim Heights 1, Bahria Business District, Bahria Town Phase 8, Rawalpindi
-- Instagram: https://www.instagram.com/realnetproperties/
+- Demo Net Properties & Builders
+- Sample specialist: Ayaan Noor
+- Sample phone: +1 (202) 555-0147
+- Sample email: hello@example.com
+- Sample office: Suite 00, Example House, Sample Avenue, Demo City
+- Contact, social, directions and designer-credit links have no destination.
 
-This is a speculative website concept. Before a business-approved public launch, reconfirm the contact details and office address and replace the inspiration collection with authorised inventory if the business wants live listings.
+These placeholders do not identify a real business. Real business details and integrations would need to be supplied for any production version.
 
 The site deliberately contains no invented prices, bed counts, sold totals, awards, customer portraits, testimonials, Google ratings, availability guarantees, legal approvals, or founder title.
 
-The enquiry prepares a message locally. A visitor reviews the message and chooses to send it through WhatsApp. There is no backend, booking confirmation, email delivery, live inventory feed, or autonomous messaging.
+The enquiry only previews or copies a message locally. WhatsApp and other external contact actions are disabled. There is no backend, booking confirmation, email delivery, live inventory feed, or autonomous messaging.
 

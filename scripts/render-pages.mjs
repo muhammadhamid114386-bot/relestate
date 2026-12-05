@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homepage,listing } from './homepage-markup.mjs';
 import { propertyDialog,extraDialogs,propertyOptions } from './dialog-markup.mjs';
+import { disableOutboundLinks } from './demo-markup.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export async function renderPages() {
   let source=await readFile(resolve(root,'index.html'),'utf8');
@@ -25,14 +26,15 @@ export async function renderPages() {
   source=source.replace('aria-label="View saved inspiration"','aria-label="View saved properties"');
   source=source.replace(/<select id="viewing-property"[^>]*>[\s\S]*?<\/select>/,()=>'<select id="viewing-property" name="property" aria-label="Viewing property">'+propertyOptions+'</select>');
   source=source.replace('<a href="#about">Locations</a>','<a href="#locations">Locations</a>');
-  source=source.replace('Tell us a little about your next move. Abdul Basit will take it from there.','Prepare a message in your browser. Nothing is sent automatically.');
-  source=source.replace('The collection shows architectural inspiration. Live property availability is confirmed directly with Real Net.','The collection contains fictional demonstration homes. Current property availability needs direct confirmation.');
+  source=source.replace('Tell us a little about your next move. Ayaan Noor will take it from there.','Prepare a message in your browser. Nothing is sent automatically.');
+  source=source.replace('The collection shows architectural inspiration. Live property availability is confirmed directly with Demo Net.','The collection contains fictional demonstration homes. Current property availability needs direct confirmation.');
+  source=disableOutboundLinks(source);
   if(source!==previousHome)await writeFile(resolve(root,'index.html'),source);
-  const head=source.slice(0,source.indexOf('<body')).replace(/<title>.*?<\/title>/,'<title>Illustrative property collection — Real Net concept</title>').replace(/\s*<link rel="stylesheet" href="\.\/(?:concierge|neighbourhoods)\.css">/g,'');
+  const head=source.slice(0,source.indexOf('<body')).replace(/<title>.*?<\/title>/,'<title>Illustrative property collection — Demo Net concept</title>').replace(/\s*<link rel="stylesheet" href="\.\/(?:concierge|neighbourhoods)\.css">/g,'');
   const iconStart=source.indexOf('<svg class="icon-definitions"'),icons=source.slice(iconStart,source.indexOf('</svg>',iconStart)+6);
   const shared=source.slice(source.indexOf('</main>')+7,source.indexOf('</body>'));
   const collection=listing().replace('<h2>A home for your','<h1 id="collection-title">A home for your').replace('next chapter.</h2>','next chapter.</h1>');
-  const collectionSource=head+'<body class="phase-two">\n<a class="skip-link" href="#main">Skip to content</a>\n'+icons+'\n'+collection+shared+'</body>\n</html>\n';
+  const collectionSource=disableOutboundLinks(head+'<body class="phase-two">\n<a class="skip-link" href="#main">Skip to content</a>\n'+icons+'\n'+collection+shared+'</body>\n</html>\n');
   const previousCollection=await readFile(resolve(root,'properties.html'),'utf8').catch(()=>'');
   if(collectionSource!==previousCollection)await writeFile(resolve(root,'properties.html'),collectionSource);
 }

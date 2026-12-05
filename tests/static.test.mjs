@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createEnquiryMessage, createWhatsAppUrl } from '../data.js';
+import { createEnquiryMessage,demoProfile } from '../data.js';
+import { disableOutboundLinks } from '../scripts/demo-markup.mjs';
 import { properties,filterProperties,getProperty,formatPrice,collectionUrl,readCriteria,matchMessage } from '../properties.js';
 
 test('one disclosed dataset supports numeric filtering, features and saved IDs',()=>{
@@ -26,16 +27,40 @@ test('collection URLs round-trip selected preferences and concierge copy uses re
   const message=matchMessage(values);assert.match(message,/Designer house/);assert.match(message,/Garden, Parking/);assert.match(message,/fictional|illustrative/);assert.doesNotMatch(message,/AI|confirmed booking|received your enquiry/);
 });
 
-test('buyer brief preserves international names and encodes WhatsApp safely', () => {
+test('buyer brief preserves international names in a local-only demo preview', () => {
   const message = createEnquiryMessage({name: '  Ali & Zoë  ', intent: 'buy', area: 'Phase 8', budget: 'PKR 3–5 crore', size: '7 Marla', bedrooms: '4+', phone: '+92 300 1234567', notes: 'Garden & study\nQuiet street.'});
-  const url = new URL(createWhatsAppUrl(message));
-  assert.equal(url.hostname, 'wa.me');
-  assert.equal(url.pathname, '/923314115172');
-  assert.equal(url.searchParams.get('text'), message);
+  assert.match(message,/Demo enquiry preview/);
+  assert.ok(message.includes(demoProfile.company));
+  assert.match(message,/no enquiry is sent/);
+  assert.doesNotMatch(message,/https?:\/\/|wa\.me|tel:|mailto:/);
   assert.match(message, /Ali & Zoë/);
   assert.match(message, /Budget: PKR 3–5 crore/);
   assert.match(message, /Garden & study\nQuiet street\./);
   assert.doesNotMatch(message, /undefined|null/);
+});
+
+test('shareable pages contain fictional contacts and no outbound anchor destinations',async()=>{
+  assert.equal(demoProfile.email,'hello@example.com');
+  for(const file of ['index.html','properties.html']){
+    const html=await readFile(new URL('../'+file,import.meta.url),'utf8');
+    assert.doesNotMatch(html,/Abdul Basit|Real Net|Muhammad Hamid|923314115172|itshamid\.com|Rahim Heights/i);
+    assert.ok(html.includes(demoProfile.phone));assert.ok(html.includes(demoProfile.email));
+    assert.match(html,/data-demo-link/);
+    for(const [,href]of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)){
+      const target=new URL(href,'https://demo.invalid/');
+      assert.equal(target.origin,'https://demo.invalid',file+': outbound anchor '+href);
+      assert.equal(target.protocol,'https:');assert.notEqual(href,'');assert.notEqual(href,'#');
+    }
+  }
+});
+
+test('demo link sanitation preserves internal navigation and strips external targets',()=>{
+  const links='<a href="https://example.com" target="_blank" rel="noopener">External</a><a href="tel:+12025550147">Call</a><a href="mailto:hello@example.com">Email</a><a href="//example.com">Social</a><a href="">Empty</a><a href="#">Blank</a><a href="./properties.html?type=villa">Homes</a><a href="#about">About</a>';
+  const result=disableOutboundLinks(links);
+  assert.equal((result.match(/data-demo-link/g)||[]).length,6);
+  assert.doesNotMatch(result,/target=|rel=|href="(?:https?:|tel:|mailto:|\/\/|"|#")/);
+  assert.match(result,/href="\.\/properties\.html\?type=villa"/);assert.match(result,/href="#about"/);
+  assert.equal(disableOutboundLinks(result),result);
 });
 
 test('seller brief uses expected price and does not promise a confirmed booking', () => {

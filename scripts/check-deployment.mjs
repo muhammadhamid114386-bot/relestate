@@ -36,7 +36,7 @@ for (let attempt = 1; attempt <= 40; attempt++) {
     assert.deepEqual(metadata.files.slice().sort(), assets.slice().sort());
     const home = await get('/');
     assert.match(home.type, /text\/html/);
-    assert.match(home.body, /Real Net/);
+    assert.match(home.body, /Demo Net/);
     assert.match(home.body, /id="hero-title"/);
     const responses = await Promise.all(assets.map(asset => get('/' + asset)));
     assert.match(responses[1].type, /text\/css/);
