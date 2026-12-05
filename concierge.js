@@ -1,5 +1,5 @@
-import { properties,propertyTypes,locations,budgets,featureOptions,filterProperties,matchMessage,formatPrice,propertySize } from './properties.js';
-import { e,photo } from './property-card.js';
+import { properties,propertyTypes,locations,budgets,featureOptions,filterProperties,matchMessage } from './properties.js';
+import { e,propertyCard } from './property-card.js';
 import { $,copyText } from './ui.js';
 
 const stepLabels = ['Home Type','Location','Budget','Size','Lifestyle','Details','Review','Match'];
@@ -30,7 +30,7 @@ function initEntrance() {
   observer.observe(shell);
 }
 
-export function initConcierge({openEnquiry}) {
+export function initConcierge({openEnquiry,refreshSaved=()=>{}}) {
   const form=$('#concierge-form');if(!form)return;
   const panel=$('#wizard-step'),rail=$('#wizard-steps'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,furthest=0,values=initialValues();
@@ -87,15 +87,17 @@ export function initConcierge({openEnquiry}) {
       panel.innerHTML=`<h3 id="wizard-question" tabindex="-1">A home, on your terms.</h3><p class="wizard-help">Your preferences, together. Make any changes before exploring your matches.</p><span class="wizard-question-accent" aria-hidden="true"></span><dl class="wizard-summary">${summary.map(([label,value,step])=>`<div><dt>${label}</dt><dd>${e(value)}</dd><button type="button" data-edit-step="${step}" aria-label="Edit ${label.toLowerCase()}">Edit</button></div>`).join('')}</dl><p class="concierge-match-count">${matches.length?matches.length+' illustrative '+(matches.length===1?'home matches':'homes match')+' your selections.':'No exact matches in this demonstration collection. Adjust a preference or explore the enquiry preview.'}</p>`;
     } else {
       const matches=filterProperties(properties,values);
-      panel.innerHTML=`<h3 id="wizard-question" tabindex="-1">${matches.length?'Meet your possibilities.':'Let’s make room for possibilities.'}</h3><p class="wizard-help">${matches.length?matches.length+' illustrative '+(matches.length===1?'home matches':'homes match')+' your selections.':'No exact matches in this demonstration collection. Edit your preferences or prepare a brief for your specialist.'}</p><span class="wizard-question-accent" aria-hidden="true"></span>${matches.length?`<div class="wizard-result-list">${matches.map(property=>`<a class="wizard-result" href="./properties.html?property=${property.id}" data-property="${property.id}" aria-label="View ${e(property.title)}">${photo(property.imageKey,'concierge-result-image','120px',480)}<div><span class="concierge-demo-label">Demo concept</span><strong>${e(property.title)}</strong><span>${e(property.location)} · ${propertySize(property)}</span><span>Illustrative price · ${formatPrice(property.pricePKR)}</span></div>${arrow}</a>`).join('')}</div>`:'<button type="button" class="concierge-text-button" data-edit-step="0">Adjust my preferences '+arrow+'</button>'}${disclosure}<details class="concierge-brief" open><summary>Preview your property enquiry <span>Nothing has been sent</span></summary><pre class="wizard-message" id="wizard-message" tabindex="0"></pre></details><div class="wizard-final-actions"><button type="button" class="concierge-secondary" id="wizard-copy">Copy my brief</button><button type="button" class="concierge-text-button" id="wizard-enquire">Prepare contact enquiry ${arrow}</button></div>`;
+      panel.innerHTML=`<h3 id="wizard-question" tabindex="-1">${matches.length?'Meet your possibilities.':'Let’s make room for possibilities.'}</h3><p class="wizard-help">${matches.length?matches.length+' illustrative '+(matches.length===1?'home matches':'homes match')+' your selections.':'No exact matches in this demonstration collection. Edit your preferences or prepare a brief for your specialist.'}</p><span class="wizard-question-accent" aria-hidden="true"></span>${matches.length?`<div class="wizard-result-list">${matches.map(property=>propertyCard(property,{size:'compact'})).join('')}</div>`:'<button type="button" class="concierge-text-button" data-edit-step="0">Adjust my preferences '+arrow+'</button>'}${disclosure}<details class="concierge-brief" open><summary>Preview your property enquiry <span>Nothing has been sent</span></summary><pre class="wizard-message" id="wizard-message" tabindex="0"></pre></details><div class="wizard-final-actions"><button type="button" class="concierge-secondary" id="wizard-copy">Copy my brief</button><button type="button" class="concierge-text-button" id="wizard-enquire">Prepare contact enquiry ${arrow}</button></div>`;
       $('#wizard-message').textContent=brief();
       $('#wizard-copy').addEventListener('click',()=>copyText(brief()));
       $('#wizard-enquire').addEventListener('click',()=>openEnquiry('buy',brief(),{area:values.location,size:values.size,bedrooms:values.bedrooms,budget:budgets.find(([id])=>id===values.budget)?.[1]}));
     }
+    $('#wizard-question').classList.add('wizard-question');
     const content=document.createElement('div');
     content.className='concierge-step-content';
     while(panel.firstChild)content.append(panel.firstChild);
     panel.append(content);
+    if(index===7)refreshSaved();
     if(previous){
       previous.removeAttribute('id');previous.className='concierge-step-exit';
       previous.inert=true;previous.setAttribute('aria-hidden','true');

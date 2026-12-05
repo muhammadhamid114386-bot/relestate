@@ -25,7 +25,12 @@ export function initDialogs() {
   $$('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
   $$('dialog').forEach(dialog=>{
     dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();});
-    dialog.addEventListener('close',()=>{const trigger=triggers.get(dialog),remaining=$('dialog[open]');if(trigger?.isConnected&&(!remaining||remaining.contains(trigger)))trigger.focus({preventScroll:true});});
+    dialog.addEventListener('close',()=>{
+      const trigger=triggers.get(dialog),remaining=$('dialog[open]'),active=document.activeElement;
+      // A queued close event must respect focus already moved to the next control.
+      const restore=active===document.body||active===dialog||dialog.contains(active)||active===trigger;
+      if(restore&&trigger?.isConnected&&(!remaining||remaining.contains(trigger)))trigger.focus({preventScroll:true});
+    });
   });
 }
 export function initMotion() {

@@ -56,8 +56,8 @@ test('concierge matches exact preferences, supports revising steps and prepares 
   await page.locator('#wizard-back').click();await expect(page.locator('#concierge-form').getByLabel('Bedrooms',{exact:true})).toHaveValue('5+');
   await page.locator('#wizard-back').click();await expect(page.locator('#concierge-form').getByLabel('Garden',{exact:true})).toBeChecked();
   await page.locator('#wizard-next').click();await page.locator('#wizard-next').click();await page.locator('#wizard-next').click();
-  await expect(page.locator('#wizard-step .wizard-result')).toHaveCount(1);
-  await page.locator('#wizard-step .wizard-result').click();await expect(page.locator('#detail-title')).toHaveText('The Amber House');await page.keyboard.press('Escape');
+  await expect(page.locator('#wizard-step [data-property-card]')).toHaveCount(1);
+  await page.locator('#wizard-step [data-property-card] .property-view').click();await expect(page.locator('#detail-title')).toHaveText('The Amber House');await page.keyboard.press('Escape');
   await expect(page.locator('#wizard-message')).toContainText('Location: Overseas Block');await expect(page.locator('#wizard-message')).toContainText('Size: 10 Marla');
   await page.locator('#wizard-enquire').click();await expect(page.locator('#enquiry-area')).toHaveValue('Overseas Block');
   await expect(page.locator('#enquiry-form select[name=size]')).toHaveValue('10 Marla');await page.keyboard.press('Escape');
@@ -65,7 +65,7 @@ test('concierge matches exact preferences, supports revising steps and prepares 
 test('concierge explains no exact matches and still allows an honest enquiry preview',async({page})=>{
   await page.goto('/');await completePreferences(page,{underBudget:true});
   await expect(page.locator('#wizard-step')).toContainText('No exact matches');
-  await expect(page.locator('#wizard-step .wizard-result')).toHaveCount(0);
+  await expect(page.locator('#wizard-step [data-property-card]')).toHaveCount(0);
   await page.locator('#wizard-next').click();await expect(page.locator('#wizard-message')).toContainText('Budget: Under PKR 2 crore');
 });
 

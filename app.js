@@ -52,7 +52,7 @@ $('#edit-enquiry').addEventListener('click',()=>{$('#enquiry-result').hidden=tru
 const openGallery=initGallery();
 const openViewing=initViewing({openEnquiry,closeMenu});
 const propertyUI=initProperties({openEnquiry,openViewing,openGallery});
-initConcierge({openEnquiry});initSeller();
+initConcierge({openEnquiry,refreshSaved:propertyUI.refreshSaved});initSeller();
 initHero({openDialog,openEnquiry,closeMenu,notify,openSaved:propertyUI.openSaved,showFeatured(){propertyUI.showProperty('amber-house');},discoverProperties:propertyUI.discover,browseProperties:propertyUI.browse});
 
 const faqAnimations=new WeakMap();

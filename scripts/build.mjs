@@ -9,6 +9,7 @@ export const outputDirectory = resolve(projectRoot, 'dist');
 export const publicAssets = ["index.html","styles.css","app.js","data.js","favicon.svg","properties.html","homepage.css","media.js","properties.js","property-card.js","property-ui.js","ui.js","concierge.js","concierge.css","assets/images/concierge/concierge-house.webp","assets/images/concierge/family-residence.svg","assets/images/concierge/designer-house.svg","assets/images/concierge/furnished-residence.svg","assets/images/concierge/luxury-villa.svg","assets/images/concierge/not-sure-yet.svg","gallery.js","viewing.js","seller.js","hero.css","hero.js","optical-glass.js","assets/images/hero-residence.jpg","assets/images/hero-residence-mobile.jpg","assets/images/featured-amber-house.jpg","assets/fonts/PlusJakartaSans.ttf","assets/fonts/InstrumentSerif-Italic.ttf","assets/fonts/PlusJakartaSans-OFL.txt","assets/fonts/InstrumentSerif-OFL.txt"];
 
 publicAssets.push('neighbourhoods.css','assets/fonts/InstrumentSerif-Regular.ttf','assets/images/neighbourhoods/phase-8.webp','assets/images/neighbourhoods/overseas-block.webp','assets/images/neighbourhoods/safari-valley.webp');
+publicAssets.push('property-cards.css');
 
 export async function buildSite() {
   await renderPages();

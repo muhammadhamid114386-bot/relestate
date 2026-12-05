@@ -55,8 +55,8 @@ test('concierge copies the actual enquiry and start again clears the whole searc
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/');await toDetails(page);
   await page.locator('#wizard-next').click();await page.locator('#wizard-next').click();
-  await expect(page.locator('#wizard-step .wizard-result')).toHaveCount(1);
-  await expect(page.locator('#wizard-step .wizard-result')).toContainText('The Amber House');
+  await expect(page.locator('#wizard-step [data-property-card]')).toHaveCount(1);
+  await expect(page.locator('#wizard-step [data-property-card]')).toContainText('The Amber House');
   await expect(page.locator('.wizard-progress')).toHaveAttribute('aria-valuenow','8');
   const message=await page.locator('#wizard-message').textContent();
   await page.locator('#wizard-copy').click();
