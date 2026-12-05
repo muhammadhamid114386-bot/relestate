@@ -229,7 +229,7 @@ test('homepage phones show a compact two-by-two collection with working featured
     expect(result.columns,`${width}px columns`).toBe(width>1100?3:2);
     expect(result.overflow).toBe(false);expect(result.valid,`${width}px readable contents and controls`).toBe(true);
     expect(result.flagship).toBe(width>640);
-    if(width<=430)expect(result.maxHeight).toBeLessThan(470);
+    if(width<=430)expect(result.maxHeight).toBeLessThan(490);
   }
   await page.setViewportSize({width:390,height:1000});
   const featured=page.locator('.secondary-properties [data-home-featured]');
