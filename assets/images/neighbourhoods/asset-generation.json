@@ -1,0 +1,20 @@
+{
+  "mode": "Built-in image_gen; reference-based architectural illustration cutouts",
+  "source": "User-provided Premium Neighbourhood Discovery UI-2.png",
+  "disclosure": "Illustrative design concepts, not verified houses or inventory in these neighbourhoods.",
+  "processing": "Transparent margins trimmed; converted to 960px WebP with alpha preserved.",
+  "assets": [
+    {
+      "path": "assets/images/neighbourhoods/phase-8.webp",
+      "prompt": "Use case: background-extraction. Asset type: transparent architectural house cutout for the bottom of a live website card. The input image is the approved UI reference, NOT the output to reproduce. Isolate and faithfully reconstruct ONLY the modern white residence and its immediate landscaped garden in the LEFT card labelled Phase 8. Preserve its asymmetric white concrete frame, dark timber vertical recesses, broad glazing, flat roofs, two storeys, warm interior lighting, walkway, hedges, small trees and low garden lights. Remove every word, number, arrow, button, rounded card border, page background, other house and all website interface. A single complete realistic residence, photographed from the same front three-quarter angle, with its immediate garden/driveway forming a natural wide base. Transparent alpha sky and empty areas around the silhouette; no white rectangle, no new background, no border, no drop shadow. Frame as one wide 4:3 asset with the roof entirely visible, a small transparent breathing area at the top and sides, and the landscaping extending naturally along the bottom. No extra architecture, people, text, logos or watermarks."
+    },
+    {
+      "path": "assets/images/neighbourhoods/safari-valley.webp",
+      "prompt": "Use case: background-extraction. Asset type: transparent architectural house cutout for a live neighbourhood card. The input is the approved UI reference, NOT the desired output UI. Isolate and faithfully reconstruct ONLY the residence and immediate landscaped lawn/driveway in the RIGHT card labelled Safari. Preserve its distinctive tall rectangular natural-stone volume on the RIGHT, vertical timber fins, lower white two-storey glazed wing extending LEFT, glass-railed balcony, flat roofs, warm interior lighting, landscaped green lawn, shrubs and small path lights. Keep this house clearly different from the Phase 8 building. Remove ALL words, numbers, arrows, controls, page background, rounded card border and other houses. A single complete photorealistic architectural residence with a natural landscaped base and no artificial sticker shadow. True transparent alpha sky and surrounding empty areas; no white rectangle and no other backdrop. Wide 4:3 framing with the entire roof and facade visible, a small transparent margin above and beside the building, and lawn extending to the lower boundary. No text, logos, watermarks or people."
+    },
+    {
+      "path": "assets/images/neighbourhoods/overseas-block.webp",
+      "source": "Existing user-supplied assets/images/concierge/concierge-house.webp, copied without alteration."
+    }
+  ]
+}

@@ -28,7 +28,7 @@ export async function renderPages() {
   source=source.replace('Tell us a little about your next move. Abdul Basit will take it from there.','Prepare a message in your browser. Nothing is sent automatically.');
   source=source.replace('The collection shows architectural inspiration. Live property availability is confirmed directly with Real Net.','The collection contains fictional demonstration homes. Current property availability needs direct confirmation.');
   if(source!==previousHome)await writeFile(resolve(root,'index.html'),source);
-  const head=source.slice(0,source.indexOf('<body')).replace(/<title>.*?<\/title>/,'<title>Illustrative property collection — Real Net concept</title>');
+  const head=source.slice(0,source.indexOf('<body')).replace(/<title>.*?<\/title>/,'<title>Illustrative property collection — Real Net concept</title>').replace(/\s*<link rel="stylesheet" href="\.\/(?:concierge|neighbourhoods)\.css">/g,'');
   const iconStart=source.indexOf('<svg class="icon-definitions"'),icons=source.slice(iconStart,source.indexOf('</svg>',iconStart)+6);
   const shared=source.slice(source.indexOf('</main>')+7,source.indexOf('</body>'));
   const collection=listing().replace('<h2>A home for your','<h1 id="collection-title">A home for your').replace('next chapter.</h2>','next chapter.</h1>');

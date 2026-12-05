@@ -42,18 +42,22 @@ test('lifestyle and location links lead to working filtered collection URLs',asy
 
 async function completePreferences(page,{underBudget=false}={}) {
   const form=page.locator('#concierge-form');
-  for(const label of [underBudget?'Not sure yet':'Designer house',underBudget?'Flexible location':'Overseas Block',underBudget?'Under PKR 2 crore':'PKR 3–5 crore',underBudget?'Flexible':'10 Marla',underBudget?'Flexible':'5+ bedrooms']) {
+  for(const label of [underBudget?'Not sure yet':'Designer house',underBudget?'Flexible location':'Overseas Block',underBudget?'Under PKR 2 crore':'PKR 3–5 crore',underBudget?'Flexible':'10 Marla']) {
     await form.getByLabel(label,{exact:true}).check();await page.locator('#wizard-next').click();
   }
   if(!underBudget)await form.getByLabel('Garden',{exact:true}).check();
   await page.locator('#wizard-next').click();
+  await form.getByLabel('Bedrooms',{exact:true}).selectOption(underBudget?'':'5+');
+  await page.locator('#wizard-next').click();
 }
 test('concierge matches exact preferences, supports revising steps and prepares the selected brief',async({page})=>{
   await page.goto('/');await completePreferences(page);
-  await expect(page.locator('#wizard-step')).toContainText('The Amber House');
   await expect(page.locator('#wizard-step')).toContainText('1 illustrative home matches');
+  await page.locator('#wizard-back').click();await expect(page.locator('#concierge-form').getByLabel('Bedrooms',{exact:true})).toHaveValue('5+');
   await page.locator('#wizard-back').click();await expect(page.locator('#concierge-form').getByLabel('Garden',{exact:true})).toBeChecked();
-  await page.locator('#wizard-next').click();await page.locator('#wizard-next').click();
+  await page.locator('#wizard-next').click();await page.locator('#wizard-next').click();await page.locator('#wizard-next').click();
+  await expect(page.locator('#wizard-step .wizard-result')).toHaveCount(1);
+  await page.locator('#wizard-step .wizard-result').click();await expect(page.locator('#detail-title')).toHaveText('The Amber House');await page.keyboard.press('Escape');
   await expect(page.locator('#wizard-message')).toContainText('Location: Overseas Block');await expect(page.locator('#wizard-message')).toContainText('Size: 10 Marla');
   await page.locator('#wizard-enquire').click();await expect(page.locator('#enquiry-area')).toHaveValue('Overseas Block');
   await expect(page.locator('#enquiry-form select[name=size]')).toHaveValue('10 Marla');await page.keyboard.press('Escape');
